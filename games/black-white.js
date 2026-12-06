@@ -43,7 +43,7 @@
       const tracker = el('div', { class: 'row' });
       const crossed = new Set();
       for (let t = 0; t <= 8; t++) {
-        const b = el('button', { style: { minWidth: '42px', background: isBlack(t) ? '#111' : '#eee', color: isBlack(t) ? '#eee' : '#111' } }, String(t));
+        const b = el('button', { style: { minWidth: '42px', background: isBlack(t) ? '#111' : '#eee', color: isBlack(t) ? '#eee' : '#111', borderColor: '#777' } }, String(t));
         b.addEventListener('click', () => {
           crossed.has(t) ? crossed.delete(t) : crossed.add(t);
           b.style.opacity = crossed.has(t) ? 0.25 : 1;
@@ -81,7 +81,7 @@
         for (let t = 0; t <= 8; t++) {
           hand.appendChild(el('button', {
             disabled: done || !mine.has(t),
-            style: { minWidth: '46px', fontSize: '18px', background: isBlack(t) ? '#111' : '#eee', color: isBlack(t) ? '#eee' : '#111' },
+            style: { minWidth: '46px', fontSize: '18px', background: isBlack(t) ? '#111' : '#eee', color: isBlack(t) ? '#eee' : '#111', borderColor: '#777' },
             onclick: () => play(t),
           }, String(t)));
         }

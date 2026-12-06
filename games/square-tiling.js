@@ -102,10 +102,13 @@
       const grid = Array.from({ length: k }, () => Array(k).fill(-1));
       let sel = 0, hover = null, done = false;
 
-      const board = el('div', { class: 'grid', style: { gridTemplateColumns: `repeat(${k}, ${CS}px)`, gap: '2px', background: '#0b0d12', padding: '4px', borderRadius: '8px', width: 'max-content' } });
+      const board = el('div', { class: 'grid', style: { gridTemplateColumns: `repeat(${k}, ${CS}px)`, gap: '2px', background: 'var(--well)', padding: '4px', borderRadius: '8px', width: 'max-content' } });
       const cellEls = [];
       for (let r = 0; r < k; r++) for (let c = 0; c < k; c++) {
-        const d = el('div', { style: { width: CS + 'px', height: CS + 'px', background: '#1f2330', borderRadius: '4px', cursor: 'pointer' } });
+        const d = el('div', { style: { width: CS + 'px', height: CS + 'px', background: 'var(--cell)', borderRadius: '4px', cursor: 'pointer' } });
+        ctx.util.pressable(d, 'Row ' + (r + 1) + ', column ' + (c + 1));
+        d.addEventListener('focus', () => { hover = [r, c]; paint(); });
+        d.addEventListener('blur', () => { hover = null; paint(); });
         d.addEventListener('mouseenter', () => { hover = [r, c]; paint(); });
         d.addEventListener('mouseleave', () => { hover = null; paint(); });
         d.addEventListener('click', () => clickCell(r, c));
@@ -152,14 +155,14 @@
       function paint() {
         for (let r = 0; r < k; r++) for (let c = 0; c < k; c++) {
           const id = grid[r][c];
-          cellEls[r * k + c].style.background = id >= 0 ? PALETTE[id % PALETTE.length] : '#1f2330';
-          cellEls[r * k + c].style.outline = 'none';
+          cellEls[r * k + c].style.background = id >= 0 ? PALETTE[id % PALETTE.length] : 'var(--cell)';
+          cellEls[r * k + c].style.outline = '';
         }
         if (hover && sel != null && !placed[sel] && !done) {
           const ok = fits(sel, hover[0], hover[1]);
           for (const [dr, dc] of shapes[sel]) {
             const R = hover[0] + dr, C = hover[1] + dc;
-            if (R < k && C < k && R >= 0 && C >= 0) cellEls[R * k + C].style.outline = '2px solid ' + (ok ? '#f2b84b' : '#e5604d');
+            if (R < k && C < k && R >= 0 && C >= 0) cellEls[R * k + C].style.outline = '2px solid ' + (ok ? 'var(--accent)' : 'var(--bad)');
           }
         }
         tray.innerHTML = '';
@@ -170,7 +173,7 @@
           const set = new Set(s.map((x) => x.join(',')));
           for (let r = 0; r < h; r++) for (let c = 0; c < w; c++)
             g.appendChild(el('div', { style: { width: m + 'px', height: m + 'px', borderRadius: '2px', background: set.has(r + ',' + c) ? PALETTE[i % PALETTE.length] : 'transparent' } }));
-          tray.appendChild(el('div', { class: 'tile' + (sel === i ? ' sel' : ''), style: { padding: '6px' }, onclick: () => { sel = i; paint(); } }, g));
+          tray.appendChild(el('div', { class: 'tile' + (sel === i ? ' sel' : ''), style: { padding: '6px' }, 'aria-label': 'Piece ' + (i + 1) + ' of ' + s.length + ' squares', 'aria-pressed': String(sel === i), 'data-piece': i, onclick: () => { sel = i; paint(); const t = tray.querySelector('[data-piece="' + i + '"]'); if (t) t.focus(); } }, g));
         });
       }
       return () => document.removeEventListener('keydown', onKey);

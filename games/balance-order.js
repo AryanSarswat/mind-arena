@@ -49,6 +49,7 @@
       for (let i = 0; i < n; i++) {
         const c = cube(i);
         const tag = el('div', { class: 'muted', style: { textAlign: 'center', fontSize: '12px' } }, 'off');
+        ctx.util.pressable(c, 'Cube ' + NAMES[i] + ': cycle off, left pan, right pan');
         c.addEventListener('click', () => { if (done) return; side[i] = (side[i] + 1) % 3; paint(); });
         cubeEls.push({ c, tag });
         cubeRow.append(el('div', null, c, tag));
@@ -56,6 +57,7 @@
       const pickRow = el('div', { class: 'row' });
       for (let i = 0; i < n; i++) {
         const c = cube(i, true);
+        ctx.util.pressable(c, 'Add cube ' + NAMES[i] + ' to your answer');
         c.addEventListener('click', () => { if (done || order.includes(i)) return; order.push(i); paint(); });
         pickRow.appendChild(c);
       }
@@ -77,7 +79,7 @@
         weighBtn.disabled = done || used >= p.budget;
         cubeEls.forEach(({ c, tag }, i) => {
           tag.textContent = ['off', 'left', 'right'][side[i]];
-          c.style.outline = side[i] ? '3px solid ' + (side[i] === 1 ? '#5aa9e6' : '#f2b84b') : 'none';
+          c.style.outline = side[i] ? '3px solid ' + (side[i] === 1 ? 'var(--info)' : 'var(--text)') : '';
         });
         pans.innerHTML = '';
         pans.append(el('span', null, 'Left: ', el('b', null, names(1))), el('span', { class: 'muted' }, ' vs '), el('span', null, 'Right: ', el('b', null, names(2))));

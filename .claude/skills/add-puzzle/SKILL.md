@@ -32,6 +32,9 @@ adds or promotes its catalog entry and regenerates `catalog/README.md`. Lint fai
 - **levels**: easy/medium/hard should change the *thinking* (hidden info, fewer tries, lures, time pressure), not just size.
 - **validate**: recompute the answer independently (brute force is fine) and compare; return `true` or an error string.
 - **render**: build the UI with `ctx.el` / `ctx.util.svg`, reuse classes from `core/style.css` (`tile`, `row`, `log`, `primary`).
+  Colour boards with theme variables (`var(--cell)`, `var(--well)`, `var(--line)`, `var(--text)`, `var(--accent)`) so light and
+  dark themes both work (see `docs/DESIGN.md`). Clickable tiles: pass `onclick` to `ctx.el` / `ctx.util.svg` (keyboard support is
+  automatic) or call `ctx.util.pressable(node, label)`. Avoid keys `N`, `G`, `H`, `?` and digits `1`–`4` for game shortcuts.
   Call `ctx.report({ solved, score, detail })` exactly once; `detail` should reveal the answer/optimal play so a loss teaches.
   Return a cleanup function if you add timers or `document` listeners. Use `ctx.rng` for AI moves.
 - **rules** HTML ends with a `<b>Technique:</b>` paragraph.

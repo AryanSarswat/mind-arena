@@ -2,7 +2,8 @@
 /* Dependency-free lint for Mind Arena. Usage: node scripts/lint.js
  *  - syntax check of every JS file (node --check)
  *  - registry <-> games/ files <-> catalog consistency
- *  - plugin hygiene: no Math.random (use the seeded rng), no network calls, no leftover TODOs
+ *  - plugin hygiene: no Math.random (use the seeded rng), no network calls, no leftover TODOs,
+ *    no hard-coded surface colours (games must use theme variables)
  *  - catalog/README.md matches catalog.json
  *  - no tabs / trailing whitespace in source files */
 'use strict';
@@ -54,6 +55,8 @@ for (const id of gameFiles) {
   if (/Math\.random\s*\(/.test(s)) bad(f, 'uses Math.random(); use the seeded rng / ctx.rng so seeds reproduce puzzles');
   if (/\bfetch\s*\(|XMLHttpRequest|https?:\/\/(?!www\.w3\.org)/.test(s)) bad(f, 'must not load anything from the network');
   if (/TODO/.test(s)) bad(f, 'contains TODO placeholders from the template');
+  const surf = s.match(/['"](#0b0d12|#1f2330|#2c3142|#171a23|#0f1117|#e6e8ef|#9097ab)['"]/i);
+  if (surf) bad(f, 'hard-codes the surface colour ' + surf[1] + '; use a theme variable such as var(--cell), var(--well), var(--line) or var(--text) so light and dark themes both work');
   if (!new RegExp("id:\\s*'" + id + "'").test(s)) bad(f, "id must equal the file name ('" + id + "')");
 }
 

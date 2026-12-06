@@ -86,7 +86,7 @@
 
     render(root, p, ctx) {
       const { el } = ctx;
-      const stage = el('div', { style: { width: '220px', height: '220px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0b0d12', borderRadius: '12px' } });
+      const stage = el('div', { style: { width: '220px', height: '220px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--well)', borderRadius: '12px' } });
       const counter = el('div', { class: 'muted' });
       const btn = el('button', { class: 'primary', disabled: true, style: { fontSize: '18px', padding: '12px 28px' }, onclick: press }, 'Seen it');
       const start = el('button', { class: 'primary', onclick: run }, 'Start');

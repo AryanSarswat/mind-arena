@@ -69,10 +69,10 @@
         const x = size * Math.sqrt(3) * (q + r / 2), y = size * 1.5 * r;
         const pts = [];
         for (let k = 0; k < 6; k++) { const a = Math.PI / 180 * (60 * k - 30); pts.push((x + (size - 2) * Math.cos(a)).toFixed(1) + ',' + (y + (size - 2) * Math.sin(a)).toFixed(1)); }
-        const poly = svg('polygon', { points: pts.join(' '), fill: '#1f2330', stroke: '#2c3142', 'stroke-width': 2, style: 'cursor:pointer' });
-        const txt = svg('text', { x, y: y + 7, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#e6e8ef', style: 'pointer-events:none' });
+        const poly = svg('polygon', { points: pts.join(' '), 'stroke-width': 2, style: 'cursor:pointer;fill:var(--cell);stroke:var(--line)' });
+        const txt = svg('text', { x, y: y + 7, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, style: 'pointer-events:none;fill:var(--text)' });
         txt.textContent = p.values[i];
-        const g = svg('g', { onclick: () => pick(i) }, poly, txt);
+        const g = svg('g', { onclick: () => pick(i), 'aria-label': 'Cell ' + (i + 1) }, poly, txt);
         board.appendChild(g);
         return { poly, txt };
       });
@@ -103,8 +103,8 @@
         cells.forEach((c, i) => {
           const inFound = [...found].some((k) => k.split(',').includes(String(i)));
           const inMissed = done && [...answers].some((k) => !found.has(k) && k.split(',').includes(String(i)));
-          c.poly.setAttribute('fill', selected.includes(i) ? '#5a4a1e' : inFound ? '#1d3b2c' : inMissed ? '#4a1f1a' : '#1f2330');
-          c.poly.setAttribute('stroke', selected.includes(i) ? '#f2b84b' : '#2c3142');
+          c.poly.style.fill = selected.includes(i) ? 'var(--sel-fill)' : inFound ? 'var(--good-fill)' : inMissed ? 'var(--bad-fill)' : 'var(--cell)';
+          c.poly.style.stroke = selected.includes(i) ? 'var(--accent)' : 'var(--line)';
           c.txt.textContent = hidden && !done ? '?' : p.values[i];
         });
       }

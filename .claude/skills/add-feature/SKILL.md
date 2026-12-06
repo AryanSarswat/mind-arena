@@ -10,8 +10,8 @@ description: Change or extend Mind Arena's shared functionality (app shell, engi
 | Area | File(s) | Notes |
 |---|---|---|
 | Plugin contract, RNG, helpers (`el`, `svg`, `parseExpr`, `permutations`), `SKILLS` | `core/engine.js` | Loaded by the browser *and* by `tests/run.js` in a Node vm: no DOM access at load time. |
-| Routing `#/<id>?level=&seed=`, header controls, banner, `ctx` object, localStorage stats | `core/app.js` | `ctx` is the only API games see: document any new field in `docs/PLUGIN_FORMAT.md`. |
-| Styling | `core/style.css` | Dark theme CSS variables; mobile rules at the bottom. |
+| Routing `#/<id>?level=&seed=`, toolbar, result banner, theme toggle, mobile drawer, keyboard shortcuts, `ctx` object, localStorage stats | `core/app.js` + `index.html` | `ctx` is the only API games see: document any new field in `docs/PLUGIN_FORMAT.md`. |
+| Styling | `core/style.css`, `docs/DESIGN.md` | Light (paper) and dark (chalkboard) tokens; mobile rules at the bottom. For visual work use the `frontend-design` skill and keep `docs/DESIGN.md` current. |
 | Game list | `games/registry.js` | Load order = display order. |
 | Catalog | `catalog/catalog.json` → `make catalog` → `catalog/README.md` | JSON is the source of truth. |
 | Checks | `tests/run.js`, `tests/smoke.js`, `scripts/lint.js` | Run by `make check` / `make smoke` and CI. |
@@ -32,5 +32,5 @@ description: Change or extend Mind Arena's shared functionality (app shell, engi
 ```sh
 make check
 make smoke        # after `make smoke-setup` once
-make serve        # then click through a few games, including on a narrow (mobile) window
+make serve        # then click through a few games in both themes, on a narrow (mobile) window, and with the keyboard only
 ```

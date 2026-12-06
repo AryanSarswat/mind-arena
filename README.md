@@ -22,6 +22,14 @@ make open         # open index.html straight from disk
 
 You need Node 20 or newer for the tests and tools, and Python 3 for `make serve`. Your stats are kept in your browser's localStorage.
 
+## Using the site
+
+- **Themes:** light (graph paper) and dark (chalkboard). It follows your system setting until you pick one with the theme button.
+- **Keyboard:** `N` new puzzle, `1`–`4` switch level, `H` show or hide the rules, `G` back to the game list, `?` lists the shortcuts.
+  Tab moves between tiles and buttons, and Enter or Space picks one. Some games add their own keys (listed in their rules).
+- **Phones:** the game list opens from the **Games** button in the top bar.
+- **Sharing a puzzle:** **Copy link** copies a URL with the seed, which always deals the same puzzle.
+
 ## Games
 
 | Game | Trains | Inspired by |
@@ -47,8 +55,8 @@ All code, names and visuals here are original. The shows are credited only as th
 | `make serve` / `make open` | Run the site locally |
 | `make check` | Run the lint and all generator tests (what CI runs first) |
 | `make test GAME=<id>` | Test one game: 40 seeds at every level must be deterministic and valid, and generate quickly |
-| `make lint` | Check syntax, that the registry and catalog agree, plugin rules (no `Math.random`, no network, no leftover TODOs) and whitespace |
-| `make smoke-setup` then `make smoke` | Render every game at every level in headless Chromium and fail on any page error |
+| `make lint` | Check syntax, that the registry and catalog agree, plugin rules (no `Math.random`, no network, no leftover TODOs, theme colours only) and whitespace |
+| `make smoke-setup` then `make smoke` | Render every game at every level in headless Chromium, check the `N` shortcut and phone-width layout in the dark theme, and fail on any page error or overflow |
 | `make new-game ID=... TITLE=...` | Create a new game from the template (see below) |
 | `make catalog` | Regenerate the catalog README from its JSON |
 | `make daily` | Run the daily "add a game" task on your machine with the Claude CLI |
@@ -64,9 +72,13 @@ All code, names and visuals here are original. The shows are credited only as th
 
   Lint fails until you replace every `TODO`, so a half-finished game can't be committed by accident.
 - **Plugin contract:** [`docs/PLUGIN_FORMAT.md`](docs/PLUGIN_FORMAT.md).
-- **Claude skills:** this repo includes two project skills that Claude Code picks up automatically.
+- **Design:** [`docs/DESIGN.md`](docs/DESIGN.md) has the visual system (tokens, type, layout, accessibility rules).
+- **Claude skills:** this repo includes three project skills that Claude Code picks up automatically.
   - [`add-puzzle`](.claude/skills/add-puzzle/SKILL.md) covers picking a mechanic, building the scaffold, implementing it, checking it and recording it.
   - [`add-feature`](.claude/skills/add-feature/SKILL.md) is for shared changes to the engine, UI, stats, tooling or CI.
+  - [`frontend-design`](.claude/skills/frontend-design/SKILL.md) is Anthropic's official design skill from
+    [anthropics/skills](https://github.com/anthropics/skills), vendored unchanged under its Apache 2.0 license
+    (see [`SOURCE.md`](.claude/skills/frontend-design/SOURCE.md)). Use it, with `docs/DESIGN.md`, for any visual change.
 
   For example, run `claude` in the repo and ask "add the odd-coin weighing game".
 

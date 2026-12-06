@@ -28,7 +28,7 @@
     const { svg } = MA.util;
     const [shape, color, bg, count] = [t[0], t[1], t[2], t.length > 3 ? t[3] : 0];
     const n = count + 1;
-    const g = svg('svg', { viewBox: '0 0 100 100', width: size, height: size });
+    const g = svg('svg', { viewBox: '0 0 100 100', width: size, height: size, style: 'width:100%;height:auto;max-width:' + size + 'px;display:block' });
     g.appendChild(svg('rect', { x: 2, y: 2, width: 96, height: 96, rx: 10, fill: BGS[bg] }));
     const r = n === 1 ? 26 : n === 2 ? 18 : 14;
     const xs = n === 1 ? [50] : n === 2 ? [30, 70] : [22, 50, 78];
@@ -96,11 +96,12 @@
       const key = (arr) => arr.slice().sort((a, b) => a - b).join(',');
       const answer = new Set(p.triads.map(key));
       const cols = p.tiles.length === 12 ? 4 : 3;
-      const grid = el('div', { class: 'grid', style: { gridTemplateColumns: `repeat(${cols}, 96px)` } });
+      const grid = el('div', { class: 'grid', style: { gridTemplateColumns: `repeat(${cols}, minmax(0, 96px))`, width: '100%', maxWidth: (cols * 104) + 'px' } });
       const tileEls = p.tiles.map((t, i) => {
-        const d = el('div', { class: 'tile', style: { width: '96px', height: '96px', padding: '4px' }, onclick: () => toggle(i),
+        const d = el('div', { class: 'tile', style: { width: '100%', aspectRatio: '1', padding: '4px', display: 'grid', placeItems: 'center' }, onclick: () => toggle(i),
           title: SHAPES[t[0]] + ', ' + COLOR_NAMES[t[1]] + ', ' + BG_NAMES[t[2]] + (t.length > 3 ? ', x' + (t[3] + 1) : '') },
         el('span', { class: 'idx' }, String(i + 1)), tileSvg(t, 84));
+        d.setAttribute('aria-label', 'Tile ' + (i + 1) + ': ' + d.title);
         grid.appendChild(d);
         return d;
       });
@@ -114,7 +115,7 @@
 
       function update() {
         scoreEl.innerHTML = '<b>Score ' + score + '</b>' + (p.showCount ? ' · ' + (p.triads.length - found.size) + ' triads left' : '');
-        tileEls.forEach((d, i) => d.classList.toggle('sel', selected.includes(i)));
+        tileEls.forEach((d, i) => { d.classList.toggle('sel', selected.includes(i)); d.setAttribute('aria-pressed', String(selected.includes(i))); });
       }
       function log(text, cls) { foundBox.prepend(el('div', { class: cls }, text)); }
       function toggle(i) {
