@@ -1,0 +1,110 @@
+# Game catalog
+
+_Generated from `catalog.json` by `node scripts/build-catalog.js`. Do not edit by hand._
+
+Catalog of reasoning-game formats from strategy game shows. status=playable means a generator exists in games/<id>.js; status=idea is researched backlog for future daily runs. Descriptions are our own summaries of mechanics; no show assets are reproduced.
+
+## By skill
+
+- **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines)
+- **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter)
+- **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white)
+- **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
+- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white)
+- **Probability**: [Black & White](#black-white)
+
+## Playable games (9)
+
+### Triad Hunt
+<a id="triad-hunt"></a>
+
+- **Skills:** Pattern recognition
+- **Inspired by:** The Genius S1: Combination (Hap & Gyul)
+- **Mechanic:** From 9 tiles with 3 three-valued attributes, find all trios where each attribute is all-same or all-different; then call that none remain.
+- **How to get better:** Any two tiles imply exactly one completing tile: generate it mentally and scan. Enumerate pairs systematically.
+- **Play:** `index.html#/triad-hunt` · code: [`games/triad-hunt.js`](../games/triad-hunt.js)
+
+### Target Equation
+<a id="target-equation"></a>
+
+- **Skills:** Mental math
+- **Inspired by:** The Genius S1: Expression Auction; The Devil's Plan S1: Equation Hi-Lo
+- **Mechanic:** Use every number exactly once with + - x / and brackets to reach a target.
+- **How to get better:** Work backwards from factors of the target; approximate with a large product and correct with small numbers.
+- **Play:** `index.html#/target-equation` · code: [`games/target-equation.js`](../games/target-equation.js)
+
+### Closest Call
+<a id="closest-call"></a>
+
+- **Skills:** Mental math, Strategy & game theory
+- **Inspired by:** The Devil's Plan S1: Equation Hi-Lo
+- **Mechanic:** Arrange all number and operator cards in a row, no brackets, normal precedence, to land as close as possible to 1 and to 20.
+- **How to get better:** Division fine-tunes toward 1; find a product near 20 and fix the error with +/-. Mind operator precedence.
+- **Play:** `index.html#/closest-call` · code: [`games/closest-call.js`](../games/closest-call.js)
+
+### Hex Lines
+<a id="hex-lines"></a>
+
+- **Skills:** Mental math, Working memory, Spatial reasoning
+- **Inspired by:** The Devil's Plan S1: Hexagon (final)
+- **Mechanic:** 19-cell hex board; find every straight line of three adjacent cells summing to the target, optionally after the numbers are hidden.
+- **How to get better:** Chunk rows for memory; fix the middle cell and look for ends summing to target - middle.
+- **Play:** `index.html#/hex-lines` · code: [`games/hex-lines.js`](../games/hex-lines.js)
+
+### Balance Order
+<a id="balance-order"></a>
+
+- **Skills:** Deduction & inference, Strategy & game theory
+- **Inspired by:** The Devil's Plan S1: The Scale Game (prize match)
+- **Mechanic:** Sort N hidden distinct weights using a limited number of left/right/balance weighings.
+- **How to get better:** Budget equals ceil(log2 N!); use merge-insertion: pair, order winners, binary-insert losers.
+- **Play:** `index.html#/balance-order` · code: [`games/balance-order.js`](../games/balance-order.js)
+
+### Code Breaker
+<a id="code-breaker"></a>
+
+- **Skills:** Deduction & inference
+- **Inspired by:** The Devil's Plan S1: Secret Numbers; Various Korean variety shows: Number baseball
+- **Mechanic:** Guess a code of distinct digits; feedback gives strikes (right place) and balls (wrong place).
+- **How to get better:** Open with disjoint digit sets; choose guesses that split the remaining candidates evenly.
+- **Play:** `index.html#/code-breaker` · code: [`games/code-breaker.js`](../games/code-breaker.js)
+
+### Black & White
+<a id="black-white"></a>
+
+- **Skills:** Deduction & inference, Strategy & game theory, Probability
+- **Inspired by:** The Genius S2: Black and White (death match)
+- **Mechanic:** 9-round duel with tiles 0-8 where only the opponent's tile colour is visible; higher tile wins the round.
+- **How to get better:** Each result bounds the opponent's tile; track colour counts; spend low tiles on expected losses.
+- **Play:** `index.html#/black-white` · code: [`games/black-white.js`](../games/black-white.js)
+
+### Square Tiling
+<a id="square-tiling"></a>
+
+- **Skills:** Spatial reasoning
+- **Inspired by:** The Devil's Plan S1: Laying Grass
+- **Mechanic:** Rotate/flip polyomino pieces to exactly fill a k x k square.
+- **How to get better:** Corners and edges first, awkward pieces early; check that pocket sizes stay fillable.
+- **Play:** `index.html#/square-tiling` · code: [`games/square-tiling.js`](../games/square-tiling.js)
+
+### Repeat Spotter
+<a id="repeat-spotter"></a>
+
+- **Skills:** Working memory, Pattern recognition
+- **Inspired by:** The Devil's Plan S1: Montage (prize match)
+- **Mechanic:** Stream of symbols; flag each symbol that appeared earlier, with near-miss lures on harder levels.
+- **How to get better:** Verbal labelling of each item; be wary of one-feature-different lures.
+- **Play:** `index.html#/repeat-spotter` · code: [`games/repeat-spotter.js`](../games/repeat-spotter.js)
+
+## Backlog (researched, not built yet)
+
+| Idea | Skills | Source | Mechanic |
+|---|---|---|---|
+| Take-away duel | strategy | The Genius: Various last-move-wins matches | Players alternately remove tokens under rules; last move wins. Generator varies heap sizes and move sets. |
+| Forehead Card Odds | probability, strategy | The Genius S1: Indian Poker (death match) | Estimate the probability your hidden card beats the visible one given cards already used; decide bet/fold. |
+| 1-2-3 Card Duel | strategy | The Genius S1: 1,2,3 Game | Simultaneous card play against an AI with hand-management constraints. |
+| Open or Pass sequence | mental-math, probability | The Genius S1: Open, Pass | Accept or pass revealed cards to build the best arithmetic sequence under uncertainty. |
+| Blind Five-in-a-Row | memory, spatial, strategy | The Devil's Plan S1: Blind five-in-a-row (hidden prison game) | Play coordinates on a hidden board against an AI; only move announcements are shown. |
+| Odd Coin Out | deduction | The Devil's Plan S1: The Scale Game | Find the one heavier/lighter coin among N in k weighings; generator varies N and whether heavier/lighter is known. |
+| Lowest Unique Bid | strategy, probability | The Genius: Several minority/unique-number games | Play rounds against AI bots with different behaviour profiles; infer their tendencies. |

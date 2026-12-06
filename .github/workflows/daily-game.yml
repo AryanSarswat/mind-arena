@@ -1,0 +1,67 @@
+name: Daily new game
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # every day 13:17 UTC
+  workflow_dispatch:         # "Run workflow" button for manual runs
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: daily-game
+  cancel-in-progress: false
+
+jobs:
+  add-game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check that a Claude credential is configured
+        env:
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        run: |
+          if [ "$HAS_KEY" != "true" ] && [ "$HAS_TOKEN" != "true" ]; then
+            echo "::error::Add a repository secret named CLAUDE_CODE_OAUTH_TOKEN (from 'claude setup-token') or ANTHROPIC_API_KEY. See README > Daily automation."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Baseline tests
+        run: node tests/run.js
+
+      - name: Claude adds one game
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Follow the instructions in docs/DAILY_TASK.md exactly. Today's date (UTC) is the output of `date -u +%F`.
+            Read CLAUDE.md and docs/PLUGIN_FORMAT.md first. Add exactly one new, fully working, randomized game.
+          claude_args: >-
+            --max-turns 80
+            --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,LS,WebSearch,WebFetch,Bash(node:*),Bash(ls:*),Bash(cat:*),Bash(date:*),Bash(git status:*),Bash(git diff:*)"
+
+      - name: Verify tests still pass
+        run: node tests/run.js
+
+      - name: Commit and push
+        run: |
+          git config user.name "claude[bot]"
+          git config user.email "41898282+claude[bot]@users.noreply.github.com"
+          git add games catalog CHANGELOG.md core/engine.js
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          NEW=$(git diff --cached --name-only --diff-filter=A -- 'games/*.js' | xargs -r -n1 basename | sed 's/\.js$//' | paste -sd, -)
+          git commit -m "Daily game: ${NEW:-catalog update} ($(date -u +%F))"
+          git push

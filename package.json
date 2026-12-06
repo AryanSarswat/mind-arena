@@ -1,0 +1,10 @@
+{
+  "name": "mind-arena",
+  "private": true,
+  "description": "Randomized practice generators for reasoning games inspired by strategy game shows",
+  "scripts": {
+    "test": "node tests/run.js",
+    "catalog": "node scripts/build-catalog.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}
