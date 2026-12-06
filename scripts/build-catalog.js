@@ -4,11 +4,12 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog/catalog.json'), 'utf8'));
 const SKILLS = {
   'mental-math': 'Mental math', 'pattern-recognition': 'Pattern recognition', spatial: 'Spatial reasoning',
   deduction: 'Deduction & inference', memory: 'Working memory', strategy: 'Strategy & game theory', probability: 'Probability',
 };
+function render() {
+const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog/catalog.json'), 'utf8'));
 const src = (g) => g.sources.map((s) => s.show + (s.season ? ' ' + s.season : '') + ': ' + s.game).join('; ');
 let md = '# Game catalog\n\n_Generated from `catalog.json` by `node scripts/build-catalog.js`. Do not edit by hand._\n\n';
 md += cat.about + '\n\n';
@@ -31,5 +32,14 @@ for (const g of playable) {
 }
 md += '## Backlog (researched, not built yet)\n\n| Idea | Skills | Source | Mechanic |\n|---|---|---|---|\n';
 for (const g of ideas) md += '| ' + g.title.replace('(idea) ', '') + ' | ' + g.skills.join(', ') + ' | ' + src(g) + ' | ' + g.mechanic + ' |\n';
-fs.writeFileSync(path.join(ROOT, 'catalog/README.md'), md);
-console.log('Wrote catalog/README.md (' + playable.length + ' playable, ' + ideas.length + ' ideas)');
+return { md, playable: playable.length, ideas: ideas.length };
+}
+
+function write() {
+  const r = render();
+  fs.writeFileSync(path.join(ROOT, 'catalog/README.md'), r.md);
+  console.log('Wrote catalog/README.md (' + r.playable + ' playable, ' + r.ideas + ' ideas)');
+}
+
+module.exports = { render, write };
+if (require.main === module) write();

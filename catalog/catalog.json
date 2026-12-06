@@ -2,120 +2,311 @@
   "about": "Catalog of reasoning-game formats from strategy game shows. status=playable means a generator exists in games/<id>.js; status=idea is researched backlog for future daily runs. Descriptions are our own summaries of mechanics; no show assets are reproduced.",
   "games": [
     {
-      "id": "triad-hunt", "title": "Triad Hunt", "status": "playable",
-      "skills": ["pattern-recognition"],
-      "sources": [{ "show": "The Genius", "season": "S1", "game": "Combination (Hap & Gyul)", "notes": "Final and death match. 9 tiles, 3 attributes; call sets, then 'none left'." }],
+      "id": "triad-hunt",
+      "title": "Triad Hunt",
+      "status": "playable",
+      "skills": [
+        "pattern-recognition"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "season": "S1",
+          "game": "Combination (Hap & Gyul)",
+          "notes": "Final and death match. 9 tiles, 3 attributes; call sets, then 'none left'."
+        }
+      ],
       "mechanic": "From 9 tiles with 3 three-valued attributes, find all trios where each attribute is all-same or all-different; then call that none remain.",
       "practice": "Any two tiles imply exactly one completing tile: generate it mentally and scan. Enumerate pairs systematically."
     },
     {
-      "id": "target-equation", "title": "Target Equation", "status": "playable",
-      "skills": ["mental-math"],
+      "id": "target-equation",
+      "title": "Target Equation",
+      "status": "playable",
+      "skills": [
+        "mental-math"
+      ],
       "sources": [
-        { "show": "The Genius", "season": "S1", "game": "Expression Auction", "notes": "Bid for number/operator tiles to build an expression equal to 10." },
-        { "show": "The Devil's Plan", "season": "S1", "game": "Equation Hi-Lo", "notes": "Number and operator cards." }
+        {
+          "show": "The Genius",
+          "season": "S1",
+          "game": "Expression Auction",
+          "notes": "Bid for number/operator tiles to build an expression equal to 10."
+        },
+        {
+          "show": "The Devil's Plan",
+          "season": "S1",
+          "game": "Equation Hi-Lo",
+          "notes": "Number and operator cards."
+        }
       ],
       "mechanic": "Use every number exactly once with + - x / and brackets to reach a target.",
       "practice": "Work backwards from factors of the target; approximate with a large product and correct with small numbers."
     },
     {
-      "id": "closest-call", "title": "Closest Call", "status": "playable",
-      "skills": ["mental-math", "strategy"],
-      "sources": [{ "show": "The Devil's Plan", "season": "S1", "game": "Equation Hi-Lo", "notes": "Players build equations near 1 (low) and 20 (high) and bet on high/low." }],
+      "id": "closest-call",
+      "title": "Closest Call",
+      "status": "playable",
+      "skills": [
+        "mental-math",
+        "strategy"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "season": "S1",
+          "game": "Equation Hi-Lo",
+          "notes": "Players build equations near 1 (low) and 20 (high) and bet on high/low."
+        }
+      ],
       "mechanic": "Arrange all number and operator cards in a row, no brackets, normal precedence, to land as close as possible to 1 and to 20.",
       "practice": "Division fine-tunes toward 1; find a product near 20 and fix the error with +/-. Mind operator precedence."
     },
     {
-      "id": "hex-lines", "title": "Hex Lines", "status": "playable",
-      "skills": ["mental-math", "memory", "spatial"],
-      "sources": [{ "show": "The Devil's Plan", "season": "S1", "game": "Hexagon (final)", "notes": "Memorise a 19-cell numbered hexagon; find three-in-a-line combinations summing to a target." }],
+      "id": "hex-lines",
+      "title": "Hex Lines",
+      "status": "playable",
+      "skills": [
+        "mental-math",
+        "memory",
+        "spatial"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "season": "S1",
+          "game": "Hexagon (final)",
+          "notes": "Memorise a 19-cell numbered hexagon; find three-in-a-line combinations summing to a target."
+        }
+      ],
       "mechanic": "19-cell hex board; find every straight line of three adjacent cells summing to the target, optionally after the numbers are hidden.",
       "practice": "Chunk rows for memory; fix the middle cell and look for ends summing to target - middle."
     },
     {
-      "id": "balance-order", "title": "Balance Order", "status": "playable",
-      "skills": ["deduction", "strategy"],
-      "sources": [{ "show": "The Devil's Plan", "season": "S1", "game": "The Scale Game (prize match)", "notes": "Deduce mineral weights with a balance scale, 12-coins style." }],
+      "id": "balance-order",
+      "title": "Balance Order",
+      "status": "playable",
+      "skills": [
+        "deduction",
+        "strategy"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "season": "S1",
+          "game": "The Scale Game (prize match)",
+          "notes": "Deduce mineral weights with a balance scale, 12-coins style."
+        }
+      ],
       "mechanic": "Sort N hidden distinct weights using a limited number of left/right/balance weighings.",
       "practice": "Budget equals ceil(log2 N!); use merge-insertion: pair, order winners, binary-insert losers."
     },
     {
-      "id": "code-breaker", "title": "Code Breaker", "status": "playable",
-      "skills": ["deduction"],
+      "id": "code-breaker",
+      "title": "Code Breaker",
+      "status": "playable",
+      "skills": [
+        "deduction"
+      ],
       "sources": [
-        { "show": "The Devil's Plan", "season": "S1", "game": "Secret Numbers", "notes": "Deduce hidden numbers from limited operations/clues." },
-        { "show": "Various Korean variety shows", "game": "Number baseball", "notes": "Strike/ball feedback code-guessing." }
+        {
+          "show": "The Devil's Plan",
+          "season": "S1",
+          "game": "Secret Numbers",
+          "notes": "Deduce hidden numbers from limited operations/clues."
+        },
+        {
+          "show": "Various Korean variety shows",
+          "game": "Number baseball",
+          "notes": "Strike/ball feedback code-guessing."
+        }
       ],
       "mechanic": "Guess a code of distinct digits; feedback gives strikes (right place) and balls (wrong place).",
       "practice": "Open with disjoint digit sets; choose guesses that split the remaining candidates evenly."
     },
     {
-      "id": "black-white", "title": "Black & White", "status": "playable",
-      "skills": ["deduction", "strategy", "probability"],
-      "sources": [{ "show": "The Genius", "season": "S2", "game": "Black and White (death match)", "notes": "Tiles 0-8; evens black, odds white; only colours and round winners are revealed." }],
+      "id": "black-white",
+      "title": "Black & White",
+      "status": "playable",
+      "skills": [
+        "deduction",
+        "strategy",
+        "probability"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "season": "S2",
+          "game": "Black and White (death match)",
+          "notes": "Tiles 0-8; evens black, odds white; only colours and round winners are revealed."
+        }
+      ],
       "mechanic": "9-round duel with tiles 0-8 where only the opponent's tile colour is visible; higher tile wins the round.",
       "practice": "Each result bounds the opponent's tile; track colour counts; spend low tiles on expected losses."
     },
     {
-      "id": "square-tiling", "title": "Square Tiling", "status": "playable",
-      "skills": ["spatial"],
-      "sources": [{ "show": "The Devil's Plan", "season": "S1", "game": "Laying Grass", "notes": "Place polyomino grass tiles to build the largest square territory." }],
+      "id": "square-tiling",
+      "title": "Square Tiling",
+      "status": "playable",
+      "skills": [
+        "spatial"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "season": "S1",
+          "game": "Laying Grass",
+          "notes": "Place polyomino grass tiles to build the largest square territory."
+        }
+      ],
       "mechanic": "Rotate/flip polyomino pieces to exactly fill a k x k square.",
       "practice": "Corners and edges first, awkward pieces early; check that pocket sizes stay fillable."
     },
     {
-      "id": "repeat-spotter", "title": "Repeat Spotter", "status": "playable",
-      "skills": ["memory", "pattern-recognition"],
-      "sources": [{ "show": "The Devil's Plan", "season": "S1", "game": "Montage (prize match)", "notes": "Faces flash in sequence; buzz on a repeat." }],
+      "id": "repeat-spotter",
+      "title": "Repeat Spotter",
+      "status": "playable",
+      "skills": [
+        "memory",
+        "pattern-recognition"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "season": "S1",
+          "game": "Montage (prize match)",
+          "notes": "Faces flash in sequence; buzz on a repeat."
+        }
+      ],
       "mechanic": "Stream of symbols; flag each symbol that appeared earlier, with near-miss lures on harder levels.",
       "practice": "Verbal labelling of each item; be wary of one-feature-different lures."
     },
     {
-      "id": "nim-duel", "title": "(idea) Take-away duel", "status": "idea",
-      "skills": ["strategy"],
-      "sources": [{ "show": "The Genius", "game": "Various last-move-wins matches", "notes": "Combinatorial games with a winning parity/strategy." }],
+      "id": "nim-duel",
+      "title": "(idea) Take-away duel",
+      "status": "idea",
+      "skills": [
+        "strategy"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Various last-move-wins matches",
+          "notes": "Combinatorial games with a winning parity/strategy."
+        }
+      ],
       "mechanic": "Players alternately remove tokens under rules; last move wins. Generator varies heap sizes and move sets.",
       "practice": "Find P-positions; compute Grundy values."
     },
     {
-      "id": "indian-poker", "title": "(idea) Forehead Card Odds", "status": "idea",
-      "skills": ["probability", "strategy"],
-      "sources": [{ "show": "The Genius", "season": "S1", "game": "Indian Poker (death match)", "notes": "See opponent's card, not your own; bet and bluff." }],
+      "id": "indian-poker",
+      "title": "(idea) Forehead Card Odds",
+      "status": "idea",
+      "skills": [
+        "probability",
+        "strategy"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "season": "S1",
+          "game": "Indian Poker (death match)",
+          "notes": "See opponent's card, not your own; bet and bluff."
+        }
+      ],
       "mechanic": "Estimate the probability your hidden card beats the visible one given cards already used; decide bet/fold.",
       "practice": "Card counting and conditional probability."
     },
     {
-      "id": "one-two-three", "title": "(idea) 1-2-3 Card Duel", "status": "idea",
-      "skills": ["strategy"],
-      "sources": [{ "show": "The Genius", "season": "S1", "game": "1,2,3 Game", "notes": "Nine cards valued 1-3, single-card duels; unused cards zero your score." }],
+      "id": "one-two-three",
+      "title": "(idea) 1-2-3 Card Duel",
+      "status": "idea",
+      "skills": [
+        "strategy"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "season": "S1",
+          "game": "1,2,3 Game",
+          "notes": "Nine cards valued 1-3, single-card duels; unused cards zero your score."
+        }
+      ],
       "mechanic": "Simultaneous card play against an AI with hand-management constraints.",
       "practice": "Mixed strategies and resource timing."
     },
     {
-      "id": "open-pass", "title": "(idea) Open or Pass sequence", "status": "idea",
-      "skills": ["mental-math", "probability"],
-      "sources": [{ "show": "The Genius", "season": "S1", "game": "Open, Pass", "notes": "Pick cards from a deck to build a 10-card arithmetic sequence with the highest total." }],
+      "id": "open-pass",
+      "title": "(idea) Open or Pass sequence",
+      "status": "idea",
+      "skills": [
+        "mental-math",
+        "probability"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "season": "S1",
+          "game": "Open, Pass",
+          "notes": "Pick cards from a deck to build a 10-card arithmetic sequence with the highest total."
+        }
+      ],
       "mechanic": "Accept or pass revealed cards to build the best arithmetic sequence under uncertainty.",
       "practice": "Optimal stopping and expected value."
     },
     {
-      "id": "blind-gomoku", "title": "(idea) Blind Five-in-a-Row", "status": "idea",
-      "skills": ["memory", "spatial", "strategy"],
-      "sources": [{ "show": "The Devil's Plan", "season": "S1", "game": "Blind five-in-a-row (hidden prison game)", "notes": "Play against an AI on a board you cannot see." }],
+      "id": "blind-gomoku",
+      "title": "(idea) Blind Five-in-a-Row",
+      "status": "idea",
+      "skills": [
+        "memory",
+        "spatial",
+        "strategy"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "season": "S1",
+          "game": "Blind five-in-a-row (hidden prison game)",
+          "notes": "Play against an AI on a board you cannot see."
+        }
+      ],
       "mechanic": "Play coordinates on a hidden board against an AI; only move announcements are shown.",
       "practice": "Board visualisation."
     },
     {
-      "id": "weight-coins", "title": "(idea) Odd Coin Out", "status": "idea",
-      "skills": ["deduction"],
-      "sources": [{ "show": "The Devil's Plan", "season": "S1", "game": "The Scale Game", "notes": "12-coin style weighing deduction." }],
+      "id": "weight-coins",
+      "title": "(idea) Odd Coin Out",
+      "status": "idea",
+      "skills": [
+        "deduction"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "season": "S1",
+          "game": "The Scale Game",
+          "notes": "12-coin style weighing deduction."
+        }
+      ],
       "mechanic": "Find the one heavier/lighter coin among N in k weighings; generator varies N and whether heavier/lighter is known.",
       "practice": "Ternary search: every weighing splits possibilities three ways."
     },
     {
-      "id": "lowest-unique", "title": "(idea) Lowest Unique Bid", "status": "idea",
-      "skills": ["strategy", "probability"],
-      "sources": [{ "show": "The Genius", "game": "Several minority/unique-number games", "notes": "Pick a number; lowest unique number wins." }],
+      "id": "lowest-unique",
+      "title": "(idea) Lowest Unique Bid",
+      "status": "idea",
+      "skills": [
+        "strategy",
+        "probability"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Several minority/unique-number games",
+          "notes": "Pick a number; lowest unique number wins."
+        }
+      ],
       "mechanic": "Play rounds against AI bots with different behaviour profiles; infer their tendencies.",
       "practice": "Level-k thinking and opponent modelling."
     }

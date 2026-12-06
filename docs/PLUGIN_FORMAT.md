@@ -5,14 +5,16 @@ A game is never a single fixed puzzle: `generate(rng, level)` must produce a fre
 
 ## Checklist for a new game
 
-1. Create `games/<id>.js` (copy the skeleton below). `id` is kebab-case and matches the file name.
-2. Append `'<id>'` to the list in `games/registry.js`.
-3. Add an entry with `"status": "playable"` to `catalog/catalog.json` (or flip an existing `"idea"` entry), then run
-   `node scripts/build-catalog.js` to regenerate `catalog/README.md`.
-4. Run `node tests/run.js <id>`, then `node tests/run.js`. Both must pass.
-5. Open `index.html` in a browser and play a few rounds on each level.
+1. `make new-game ID=<kebab-id> TITLE="<Title>" SKILLS=a,b SHOW="..." SHOW_GAME="..."`. This copies
+   `templates/game.template.js` to `games/<id>.js`, registers it in `games/registry.js`, adds (or promotes an `"idea"`) entry in
+   `catalog/catalog.json` and regenerates `catalog/README.md`.
+2. Replace the placeholder mechanic and every `TODO` in the plugin and its catalog entry (`make lint` fails while any remain).
+3. `make test GAME=<id>`, then `make check`. Optionally `make smoke` (browser render of every game).
+4. `make serve` (or `make open`) and play a few rounds on each level.
 
-## Skeleton
+Claude users: the `add-puzzle` skill in `.claude/skills/` walks through all of this.
+
+## Skeleton (what `templates/game.template.js` expands to)
 
 ```js
 (function () {

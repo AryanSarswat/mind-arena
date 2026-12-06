@@ -1,0 +1,30 @@
+name: Release
+
+# CD for a local-only site: pushing a tag like v1.2.0 builds an offline zip of the site
+# (open index.html from the unzipped folder) and attaches it to a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: make check
+      - name: Build offline bundle
+        run: |
+          NAME="mind-arena-${GITHUB_REF_NAME}"
+          mkdir -p "dist/$NAME"
+          cp -r index.html core games catalog README.md "dist/$NAME/"
+          (cd dist && zip -qr "$NAME.zip" "$NAME")
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "dist/mind-arena-${GITHUB_REF_NAME}.zip" --generate-notes --title "Mind Arena $GITHUB_REF_NAME"

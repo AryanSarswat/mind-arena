@@ -1,5 +1,7 @@
 name: Daily new game
 
+# Runs ONLY on its schedule or a manual "Run workflow" click. Never add push/pull_request/issue
+# triggers here: the job holds the Claude credential secret and must not run on untrusted input.
 on:
   schedule:
     - cron: "17 13 * * *"   # every day 13:17 UTC
@@ -34,8 +36,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Baseline tests
-        run: node tests/run.js
+      - name: Baseline checks
+        run: make check
 
       - name: Claude adds one game
         uses: anthropics/claude-code-action@v1
@@ -44,14 +46,15 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
-            Follow the instructions in docs/DAILY_TASK.md exactly. Today's date (UTC) is the output of `date -u +%F`.
-            Read CLAUDE.md and docs/PLUGIN_FORMAT.md first. Add exactly one new, fully working, randomized game.
+            Follow the instructions in docs/DAILY_TASK.md exactly, using the add-puzzle skill in
+            .claude/skills/add-puzzle/SKILL.md. Today's date (UTC) is the output of `date -u +%F`.
+            Read CLAUDE.md first. Add exactly one new, fully working, randomized game.
           claude_args: >-
             --max-turns 80
-            --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,LS,WebSearch,WebFetch,Bash(node:*),Bash(ls:*),Bash(cat:*),Bash(date:*),Bash(git status:*),Bash(git diff:*)"
+            --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,LS,WebSearch,WebFetch,Bash(node:*),Bash(make:*),Bash(ls:*),Bash(cat:*),Bash(date:*),Bash(git status:*),Bash(git diff:*)"
 
-      - name: Verify tests still pass
-        run: node tests/run.js
+      - name: Verify lint and tests still pass
+        run: make check
 
       - name: Commit and push
         run: |
