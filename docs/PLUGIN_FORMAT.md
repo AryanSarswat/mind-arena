@@ -44,7 +44,9 @@ Claude users: the `add-puzzle` skill in `.claude/skills/` walks through all of t
     // (clear timers, remove document-level listeners).
     render(root, puzzle, ctx) {
       // ctx.el(tag, attrs, ...children)      DOM helper (attrs: class, style{}, onclick, html, ...)
-      // ctx.util.svg(tag, attrs, ...)        SVG helper
+      //   (a non-button element with onclick becomes keyboard-usable: tabindex, role=button, Enter/Space)
+      // ctx.util.svg(tag, attrs, ...)        SVG helper (same onclick behaviour)
+      // ctx.util.pressable(node, label?)     make a node you wire yourself keyboard-usable
       // ctx.util.parseExpr(str)              safe arithmetic parser → {value, numbers, ops, hasParens}
       // ctx.util.sameMultiset(a, b), ctx.util.permutations(arr)
       // ctx.rng                              seeded RNG for runtime randomness (AI moves etc.)
@@ -72,5 +74,7 @@ Claude users: the `add-puzzle` skill in `.claude/skills/` walks through all of t
 - **Teach.** `rules` ends with a *Technique* paragraph; `report.detail` shows the answer or optimal play so a loss is still a lesson.
 - **Original work.** Describe mechanics in your own words, use neutral names, draw everything with CSS/SVG. No logos, screenshots,
   show music, character names or copied text.
+- **Themeable and accessible.** Use the CSS variables from `docs/DESIGN.md` for surfaces (`var(--cell)`, `var(--well)`, `var(--line)`,
+  `var(--text)`), give clickable tiles an `onclick` or `pressable`, and keep the board usable at 360px wide.
 - **No dependencies or build step.** Plain ES2019 in a classic script; it must work when `index.html` is opened from disk.
 - Keep `generate` fast: under ~200 ms average on hard (the test fails above 1.5 s).

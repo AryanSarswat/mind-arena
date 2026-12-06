@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Browser smoke test: opens index.html from disk in headless Chromium, renders every game at every level,
- * presses "New puzzle", and fails on any page error or empty board.
+ * presses "New puzzle", checks the N shortcut, then loads every game at phone width in the dark theme and
+ * fails on any page error, empty board or sideways page overflow.
  * Needs Playwright:  npm i --no-save playwright && npx playwright install chromium
  * (or a global install). Set CHROME_PATH to use an existing Chrome instead of Playwright's. */
 'use strict';
@@ -39,6 +40,30 @@ function loadPlaywright() {
       if (!ok) failures++;
       console.log((ok ? '  ✓ ' : '  ✗ ') + g.id + ' [' + level + ']' + (ok ? '' : ' ' + (filled ? errors.slice(before).join(' | ') : 'empty board')));
     }
+  }
+  // Keyboard: N deals a new puzzle (seed changes) without page errors.
+  {
+    const before = errors.length;
+    await page.goto(base + '#/' + games[0].id + '?level=' + games[0].levels[0] + '&seed=777');
+    await page.waitForTimeout(150);
+    await page.keyboard.press('n');
+    await page.waitForTimeout(150);
+    const moved = !/seed=777\b/.test(await page.evaluate(() => location.hash));
+    const ok = moved && errors.length === before;
+    if (!ok) failures++;
+    console.log((ok ? '  ✓ ' : '  ✗ ') + 'shortcut N deals a new puzzle');
+  }
+  // Phone width, dark theme: every game fits without sideways page scrolling.
+  const phone = await browser.newPage({ viewport: { width: 360, height: 740 }, colorScheme: 'dark' });
+  phone.on('pageerror', (e) => errors.push(e.message));
+  for (const g of games) {
+    const before = errors.length;
+    await phone.goto(base + '#/' + g.id + '?level=' + g.levels[g.levels.length - 1] + '&seed=4242');
+    await phone.waitForTimeout(150);
+    const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const ok = overflow <= 0 && errors.length === before;
+    if (!ok) failures++;
+    console.log((ok ? '  ✓ ' : '  ✗ ') + g.id + ' [phone, dark]' + (ok ? '' : ' overflow ' + overflow + 'px ' + errors.slice(before).join(' | ')));
   }
   await browser.close();
   console.log(failures ? failures + ' smoke failure(s)' : 'Smoke test passed (' + games.length + ' games).');

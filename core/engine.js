@@ -33,7 +33,28 @@
     return Math.floor(Math.random() * 1e9) + 1;
   }
 
-  // ---------- Small DOM helper ----------
+  // ---------- Small DOM helpers ----------
+  const NATIVE_INTERACTIVE = /^(a|button|input|select|textarea|summary|label|option|details)$/i;
+
+  // Make a non-button element (div tile, SVG group) usable from the keyboard:
+  // focusable, announced as a button, and Enter/Space trigger its click handler.
+  function pressable(node, label) {
+    if (node.__pressable) return node;
+    node.__pressable = true;
+    if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '0');
+    if (!node.hasAttribute('role')) node.setAttribute('role', 'button');
+    if (label) node.setAttribute('aria-label', label);
+    node.addEventListener('keydown', (e) => {
+      if (e.target !== node || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        node.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      }
+    });
+    return node;
+  }
+
   function el(tag, attrs, ...children) {
     const node = document.createElement(tag);
     if (attrs) {
@@ -45,6 +66,7 @@
         else if (k === 'html') node.innerHTML = v;
         else node.setAttribute(k, v === true ? '' : v);
       }
+      if (typeof attrs.onclick === 'function' && !NATIVE_INTERACTIVE.test(tag)) pressable(node);
     }
     for (const c of children.flat()) {
       if (c == null || c === false) continue;
@@ -59,6 +81,7 @@
       if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
       else node.setAttribute(k, v);
     }
+    if (attrs && typeof attrs.onclick === 'function' && tag !== 'svg') pressable(node);
     for (const c of children.flat()) if (c) node.appendChild(c);
     return node;
   }
@@ -163,6 +186,6 @@
       'strategy': 'Strategy & game theory',
       'probability': 'Probability',
     },
-    util: { el, svg, parseExpr, sameMultiset, permutations },
+    util: { el, svg, pressable, parseExpr, sameMultiset, permutations },
   };
 })(typeof window !== 'undefined' ? window : globalThis);
