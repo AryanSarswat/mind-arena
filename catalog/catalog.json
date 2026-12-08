@@ -182,21 +182,22 @@
       "practice": "Verbal labelling of each item; be wary of one-feature-different lures."
     },
     {
-      "id": "nim-duel",
-      "title": "(idea) Take-away duel",
-      "status": "idea",
+      "id": "take-away-duel",
+      "title": "Take-Away Duel",
+      "status": "playable",
       "skills": [
-        "strategy"
+        "strategy",
+        "deduction"
       ],
       "sources": [
         {
           "show": "The Genius",
-          "game": "Various last-move-wins matches",
-          "notes": "Combinatorial games with a winning parity/strategy."
+          "game": "Last-move-wins take-away matches",
+          "notes": "Combinatorial games with a winning parity/strategy; paraphrased as a subtraction game with a configurable move set."
         }
       ],
-      "mechanic": "Players alternately remove tokens under rules; last move wins. Generator varies heap sizes and move sets.",
-      "practice": "Find P-positions; compute Grundy values."
+      "mechanic": "One or two piles; players alternately remove an allowed amount from a pile and whoever takes the last token wins. You move first from a position that wins with perfect play, against an AI that never blunders. Generator varies pile sizes and the allowed move set.",
+      "practice": "Work backwards to label pile sizes win/lose; with two piles compute Grundy numbers (mex) and move so their XOR is 0."
     },
     {
       "id": "indian-poker",
@@ -309,6 +310,41 @@
       ],
       "mechanic": "Play rounds against AI bots with different behaviour profiles; infer their tendencies.",
       "practice": "Level-k thinking and opponent modelling."
+    },
+    {
+      "id": "lights-out-grid",
+      "title": "(idea) Toggle Grid",
+      "status": "idea",
+      "skills": [
+        "deduction",
+        "spatial"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "Switch/lamp style logic rooms",
+          "notes": "Pressing a cell flips its neighbours; solve in minimum presses."
+        }
+      ],
+      "mechanic": "Grid of lamps where each press toggles a cell and its neighbours; generator scrambles from a solved board by random presses.",
+      "practice": "Presses commute and cancel in pairs; solve row by row with linear algebra over GF(2)."
+    },
+    {
+      "id": "liar-deduction",
+      "title": "(idea) Who Is Lying",
+      "status": "idea",
+      "skills": [
+        "deduction"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Truth/lie statement deduction matches",
+          "notes": "Players make statements, some true and some false; deduce the hidden assignment."
+        }
+      ],
+      "mechanic": "Several suspects make statements about each other; exactly k are liars. Find the unique consistent assignment.",
+      "practice": "Case split on one speaker and propagate contradictions."
     }
   ]
 }

@@ -11,4 +11,5 @@ window.MindArena.manifest = [
   'black-white',
   'square-tiling',
   'repeat-spotter',
+  'take-away-duel',
 ];

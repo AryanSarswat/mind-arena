@@ -9,12 +9,12 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
-- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white)
+- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel)
 - **Probability**: [Black & White](#black-white)
 
-## Playable games (9)
+## Playable games (10)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -97,14 +97,24 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Verbal labelling of each item; be wary of one-feature-different lures.
 - **Play:** `index.html#/repeat-spotter` · code: [`games/repeat-spotter.js`](../games/repeat-spotter.js)
 
+### Take-Away Duel
+<a id="take-away-duel"></a>
+
+- **Skills:** Strategy & game theory, Deduction & inference
+- **Inspired by:** The Genius: Last-move-wins take-away matches
+- **Mechanic:** One or two piles; players alternately remove an allowed amount from a pile and whoever takes the last token wins. You move first from a position that wins with perfect play, against an AI that never blunders. Generator varies pile sizes and the allowed move set.
+- **How to get better:** Work backwards to label pile sizes win/lose; with two piles compute Grundy numbers (mex) and move so their XOR is 0.
+- **Play:** `index.html#/take-away-duel` · code: [`games/take-away-duel.js`](../games/take-away-duel.js)
+
 ## Backlog (researched, not built yet)
 
 | Idea | Skills | Source | Mechanic |
 |---|---|---|---|
-| Take-away duel | strategy | The Genius: Various last-move-wins matches | Players alternately remove tokens under rules; last move wins. Generator varies heap sizes and move sets. |
 | Forehead Card Odds | probability, strategy | The Genius S1: Indian Poker (death match) | Estimate the probability your hidden card beats the visible one given cards already used; decide bet/fold. |
 | 1-2-3 Card Duel | strategy | The Genius S1: 1,2,3 Game | Simultaneous card play against an AI with hand-management constraints. |
 | Open or Pass sequence | mental-math, probability | The Genius S1: Open, Pass | Accept or pass revealed cards to build the best arithmetic sequence under uncertainty. |
 | Blind Five-in-a-Row | memory, spatial, strategy | The Devil's Plan S1: Blind five-in-a-row (hidden prison game) | Play coordinates on a hidden board against an AI; only move announcements are shown. |
 | Odd Coin Out | deduction | The Devil's Plan S1: The Scale Game | Find the one heavier/lighter coin among N in k weighings; generator varies N and whether heavier/lighter is known. |
 | Lowest Unique Bid | strategy, probability | The Genius: Several minority/unique-number games | Play rounds against AI bots with different behaviour profiles; infer their tendencies. |
+| Toggle Grid | deduction, spatial | The Devil's Plan: Switch/lamp style logic rooms | Grid of lamps where each press toggles a cell and its neighbours; generator scrambles from a solved board by random presses. |
+| Who Is Lying | deduction | The Genius: Truth/lie statement deduction matches | Several suspects make statements about each other; exactly k are liars. Find the unique consistent assignment. |
