@@ -12,4 +12,5 @@ window.MindArena.manifest = [
   'square-tiling',
   'repeat-spotter',
   'take-away-duel',
+  'toggle-grid',
 ];

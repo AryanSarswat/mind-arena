@@ -3,3 +3,4 @@
 - 2026-12-06: repo tooling: Makefile, lint, browser smoke test, CI/release workflows, game template + `make new-game`, Claude skills (add-puzzle, add-feature). Site is local-only.
 - 2026-12-06: initial batch of 9 games: Triad Hunt, Target Equation, Closest Call, Hex Lines, Balance Order, Code Breaker, Black & White, Square Tiling, Repeat Spotter.
 - 2026-12-08: added Take-Away Duel (take-away-duel), inspired by The Genius last-move-wins take-away matches.
+- 2026-12-09: added Toggle Grid (toggle-grid), inspired by The Devil's Plan lamp/switch logic rooms.
