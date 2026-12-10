@@ -331,8 +331,8 @@
     },
     {
       "id": "liar-deduction",
-      "title": "(idea) Who Is Lying",
-      "status": "idea",
+      "title": "Suspect Statements",
+      "status": "playable",
       "skills": [
         "deduction"
       ],
@@ -340,10 +340,11 @@
         {
           "show": "The Genius",
           "game": "Truth/lie statement deduction matches",
-          "notes": "Players make statements, some true and some false; deduce the hidden assignment."
+          "notes": "Players make statements, some true and some false; deduce the hidden assignment.",
+          "season": "various"
         }
       ],
-      "mechanic": "Several suspects make statements about each other; exactly k are liars. Find the unique consistent assignment.",
+      "mechanic": "Each suspect makes one statement about others (or the group); honest ones speak truth, liars lie. Exactly one assignment fits; on hard the liar count is hidden.",
       "practice": "Case split on one speaker and propagate contradictions."
     },
     {
@@ -380,6 +381,41 @@
       ],
       "mechanic": "Move items across a river with a boat of limited capacity while forbidden pairs may not be left alone; generator picks conflict graphs and checks solvability by BFS.",
       "practice": "Look for moves that bring an item back, and track which states are safe."
+    },
+    {
+      "id": "hat-deduction",
+      "title": "(idea) Hat Reasoning",
+      "status": "idea",
+      "skills": [
+        "deduction"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Classic hat/colour-inference style matches (generic)",
+          "notes": "Players see others' marks but not their own and reason from what others fail to say."
+        }
+      ],
+      "mechanic": "Several AI players see each other's hidden colours and announce whether they know their own; deduce your colour from the announcements.",
+      "practice": "Treat each 'I don't know' as information that eliminates possibilities for others."
+    },
+    {
+      "id": "lights-sequence",
+      "title": "(idea) Sequence Memory Relay",
+      "status": "idea",
+      "skills": [
+        "memory",
+        "pattern-recognition"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "Memory-based rooms (generic)",
+          "notes": "Recall and extend growing sequences under time pressure."
+        }
+      ],
+      "mechanic": "A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items.",
+      "practice": "Chunk the sequence and infer the generating rule rather than memorising items."
     }
   ]
 }

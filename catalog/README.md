@@ -9,12 +9,12 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Suspect Statements](#liar-deduction)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
 - **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel)
 - **Probability**: [Black & White](#black-white)
 
-## Playable games (11)
+## Playable games (12)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -115,6 +115,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Presses commute and cancel in pairs, so each cell is pressed 0 or 1 times; solve row by row (light chasing) and try the few possible top rows.
 - **Play:** `index.html#/toggle-grid` · code: [`games/toggle-grid.js`](../games/toggle-grid.js)
 
+### Suspect Statements
+<a id="liar-deduction"></a>
+
+- **Skills:** Deduction & inference
+- **Inspired by:** The Genius various: Truth/lie statement deduction matches
+- **Mechanic:** Each suspect makes one statement about others (or the group); honest ones speak truth, liars lie. Exactly one assignment fits; on hard the liar count is hidden.
+- **How to get better:** Case split on one speaker and propagate contradictions.
+- **Play:** `index.html#/liar-deduction` · code: [`games/liar-deduction.js`](../games/liar-deduction.js)
+
 ## Backlog (researched, not built yet)
 
 | Idea | Skills | Source | Mechanic |
@@ -125,6 +134,7 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Blind Five-in-a-Row | memory, spatial, strategy | The Devil's Plan S1: Blind five-in-a-row (hidden prison game) | Play coordinates on a hidden board against an AI; only move announcements are shown. |
 | Odd Coin Out | deduction | The Devil's Plan S1: The Scale Game | Find the one heavier/lighter coin among N in k weighings; generator varies N and whether heavier/lighter is known. |
 | Lowest Unique Bid | strategy, probability | The Genius: Several minority/unique-number games | Play rounds against AI bots with different behaviour profiles; infer their tendencies. |
-| Who Is Lying | deduction | The Genius: Truth/lie statement deduction matches | Several suspects make statements about each other; exactly k are liars. Find the unique consistent assignment. |
 | Last Stone Loses | strategy | The Genius: Elimination-style stone/pile games (generic) | Misere Nim against an AI: the player taking the last object loses; generator varies heap sizes and allowed moves. |
 | River Crossing Planner | deduction, strategy | Great Escape / puzzle-room shows: Classic transport-constraint puzzles (generic) | Move items across a river with a boat of limited capacity while forbidden pairs may not be left alone; generator picks conflict graphs and checks solvability by BFS. |
+| Hat Reasoning | deduction | The Genius: Classic hat/colour-inference style matches (generic) | Several AI players see each other's hidden colours and announce whether they know their own; deduce your colour from the announcements. |
+| Sequence Memory Relay | memory, pattern-recognition | The Devil's Plan: Memory-based rooms (generic) | A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items. |

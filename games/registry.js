@@ -13,4 +13,5 @@ window.MindArena.manifest = [
   'repeat-spotter',
   'take-away-duel',
   'toggle-grid',
+  'liar-deduction',
 ];
