@@ -9,12 +9,12 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Suspect Statements](#liar-deduction)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
-- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel)
+- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin)
 - **Probability**: [Black & White](#black-white)
 
-## Playable games (12)
+## Playable games (13)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -115,6 +115,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Presses commute and cancel in pairs, so each cell is pressed 0 or 1 times; solve row by row (light chasing) and try the few possible top rows.
 - **Play:** `index.html#/toggle-grid` · code: [`games/toggle-grid.js`](../games/toggle-grid.js)
 
+### Odd Coin Out
+<a id="odd-coin"></a>
+
+- **Skills:** Deduction & inference, Strategy & game theory
+- **Inspired by:** The Devil's Plan S1: The Scale Game (S1, weighing deduction)
+- **Mechanic:** One coin of N is heavier or lighter. Use a balance scale with a weighing limit (easy: direction known, 2 weighings; medium/hard: direction unknown, 3 weighings, name the coin and its direction). Solvability is verified by an exhaustive planner over (unknown, maybe-heavy, maybe-light) counts.
+- **How to get better:** Each weighing has three outcomes, so k weighings separate at most 3^k cases; split suspects into thirds and mix heavy-if-odd and light-if-odd coins in later weighings.
+- **Play:** `index.html#/odd-coin` · code: [`games/odd-coin.js`](../games/odd-coin.js)
+
 ### Suspect Statements
 <a id="liar-deduction"></a>
 
@@ -132,9 +141,10 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | 1-2-3 Card Duel | strategy | The Genius S1: 1,2,3 Game | Simultaneous card play against an AI with hand-management constraints. |
 | Open or Pass sequence | mental-math, probability | The Genius S1: Open, Pass | Accept or pass revealed cards to build the best arithmetic sequence under uncertainty. |
 | Blind Five-in-a-Row | memory, spatial, strategy | The Devil's Plan S1: Blind five-in-a-row (hidden prison game) | Play coordinates on a hidden board against an AI; only move announcements are shown. |
-| Odd Coin Out | deduction | The Devil's Plan S1: The Scale Game | Find the one heavier/lighter coin among N in k weighings; generator varies N and whether heavier/lighter is known. |
 | Lowest Unique Bid | strategy, probability | The Genius: Several minority/unique-number games | Play rounds against AI bots with different behaviour profiles; infer their tendencies. |
 | Last Stone Loses | strategy | The Genius: Elimination-style stone/pile games (generic) | Misere Nim against an AI: the player taking the last object loses; generator varies heap sizes and allowed moves. |
 | River Crossing Planner | deduction, strategy | Great Escape / puzzle-room shows: Classic transport-constraint puzzles (generic) | Move items across a river with a boat of limited capacity while forbidden pairs may not be left alone; generator picks conflict graphs and checks solvability by BFS. |
 | Hat Reasoning | deduction | The Genius: Classic hat/colour-inference style matches (generic) | Several AI players see each other's hidden colours and announce whether they know their own; deduce your colour from the announcements. |
 | Sequence Memory Relay | memory, pattern-recognition | The Devil's Plan: Memory-based rooms (generic) | A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items. |
+| Door Switch Odds | probability | The Genius: Probability-based elimination matches (generic) | Generator varies doors, prizes and host behaviour; player chooses stay/switch over repeated rounds and is scored against the exact probability. |
+| Substitution Cipher Crack | pattern-recognition, deduction | The Devil's Plan: Code and cipher rounds (generic) | Decode a short sentence under a random letter substitution, with a few revealed letters and limited hint tokens. |

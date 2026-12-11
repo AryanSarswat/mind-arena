@@ -218,6 +218,25 @@
       "practice": "Presses commute and cancel in pairs, so each cell is pressed 0 or 1 times; solve row by row (light chasing) and try the few possible top rows."
     },
     {
+      "id": "odd-coin",
+      "title": "Odd Coin Out",
+      "status": "playable",
+      "skills": [
+        "deduction",
+        "strategy"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "The Scale Game (S1, weighing deduction)",
+          "notes": "Weighing-deduction format; classic 12-coin balance puzzle adapted with neutral coins and lettered labels.",
+          "season": "S1"
+        }
+      ],
+      "mechanic": "One coin of N is heavier or lighter. Use a balance scale with a weighing limit (easy: direction known, 2 weighings; medium/hard: direction unknown, 3 weighings, name the coin and its direction). Solvability is verified by an exhaustive planner over (unknown, maybe-heavy, maybe-light) counts.",
+      "practice": "Each weighing has three outcomes, so k weighings separate at most 3^k cases; split suspects into thirds and mix heavy-if-odd and light-if-odd coins in later weighings."
+    },
+    {
       "id": "indian-poker",
       "title": "(idea) Forehead Card Odds",
       "status": "idea",
@@ -292,24 +311,6 @@
       ],
       "mechanic": "Play coordinates on a hidden board against an AI; only move announcements are shown.",
       "practice": "Board visualisation."
-    },
-    {
-      "id": "weight-coins",
-      "title": "(idea) Odd Coin Out",
-      "status": "idea",
-      "skills": [
-        "deduction"
-      ],
-      "sources": [
-        {
-          "show": "The Devil's Plan",
-          "season": "S1",
-          "game": "The Scale Game",
-          "notes": "12-coin style weighing deduction."
-        }
-      ],
-      "mechanic": "Find the one heavier/lighter coin among N in k weighings; generator varies N and whether heavier/lighter is known.",
-      "practice": "Ternary search: every weighing splits possibilities three ways."
     },
     {
       "id": "lowest-unique",
@@ -416,6 +417,41 @@
       ],
       "mechanic": "A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items.",
       "practice": "Chunk the sequence and infer the generating rule rather than memorising items."
+    },
+    {
+      "id": "monty-doors",
+      "title": "(idea) Door Switch Odds",
+      "status": "idea",
+      "skills": [
+        "probability"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Probability-based elimination matches (generic)",
+          "notes": "Conditional-probability variants of the classic host-reveals-a-door problem."
+        }
+      ],
+      "mechanic": "Generator varies doors, prizes and host behaviour; player chooses stay/switch over repeated rounds and is scored against the exact probability.",
+      "practice": "Condition on what the host could have done, not only on what they did."
+    },
+    {
+      "id": "pair-cipher",
+      "title": "(idea) Substitution Cipher Crack",
+      "status": "idea",
+      "skills": [
+        "pattern-recognition",
+        "deduction"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "Code and cipher rounds (generic)",
+          "notes": "Short substitution ciphers solved by frequency and word-shape reasoning."
+        }
+      ],
+      "mechanic": "Decode a short sentence under a random letter substitution, with a few revealed letters and limited hint tokens.",
+      "practice": "Start with one-letter words, double letters and common endings."
     }
   ]
 }

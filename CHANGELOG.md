@@ -5,3 +5,4 @@
 - 2026-12-08: added Take-Away Duel (take-away-duel), inspired by The Genius last-move-wins take-away matches.
 - 2026-12-09: added Toggle Grid (toggle-grid), inspired by The Devil's Plan lamp/switch logic rooms.
 - 2026-12-10: added Suspect Statements (liar-deduction), inspired by The Genius truth/lie deduction matches.
+- 2026-12-11: added Odd Coin Out (odd-coin), inspired by The Devil's Plan weighing/scale deduction rounds.

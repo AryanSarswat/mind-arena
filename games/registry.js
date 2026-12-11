@@ -14,4 +14,5 @@ window.MindArena.manifest = [
   'take-away-duel',
   'toggle-grid',
   'liar-deduction',
+  'odd-coin',
 ];
