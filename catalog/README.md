@@ -9,12 +9,12 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
-- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin)
+- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [River Crossing Planner](#river-crossing)
 - **Probability**: [Black & White](#black-white)
 
-## Playable games (13)
+## Playable games (14)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -133,6 +133,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Case split on one speaker and propagate contradictions.
 - **Play:** `index.html#/liar-deduction` · code: [`games/liar-deduction.js`](../games/liar-deduction.js)
 
+### River Crossing Planner
+<a id="river-crossing"></a>
+
+- **Skills:** Deduction & inference, Strategy & game theory
+- **Inspired by:** Great Escape / puzzle-room shows: Classic transport-constraint puzzles (generic)
+- **Mechanic:** Ferry N lettered items across a river in a boat holding the rower plus 1-2 items; forbidden pairs may not share a bank without the boat. Generator picks random conflict graphs and keeps those whose BFS minimum falls in a level-specific range; medium/hard cap the number of crossings.
+- **How to get better:** Draw the conflicts as a graph, track the full state (positions + boat side), and expect to carry something back; avoid revisiting states.
+- **Play:** `index.html#/river-crossing` · code: [`games/river-crossing.js`](../games/river-crossing.js)
+
 ## Backlog (researched, not built yet)
 
 | Idea | Skills | Source | Mechanic |
@@ -143,8 +152,8 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Blind Five-in-a-Row | memory, spatial, strategy | The Devil's Plan S1: Blind five-in-a-row (hidden prison game) | Play coordinates on a hidden board against an AI; only move announcements are shown. |
 | Lowest Unique Bid | strategy, probability | The Genius: Several minority/unique-number games | Play rounds against AI bots with different behaviour profiles; infer their tendencies. |
 | Last Stone Loses | strategy | The Genius: Elimination-style stone/pile games (generic) | Misere Nim against an AI: the player taking the last object loses; generator varies heap sizes and allowed moves. |
-| River Crossing Planner | deduction, strategy | Great Escape / puzzle-room shows: Classic transport-constraint puzzles (generic) | Move items across a river with a boat of limited capacity while forbidden pairs may not be left alone; generator picks conflict graphs and checks solvability by BFS. |
 | Hat Reasoning | deduction | The Genius: Classic hat/colour-inference style matches (generic) | Several AI players see each other's hidden colours and announce whether they know their own; deduce your colour from the announcements. |
 | Sequence Memory Relay | memory, pattern-recognition | The Devil's Plan: Memory-based rooms (generic) | A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items. |
 | Door Switch Odds | probability | The Genius: Probability-based elimination matches (generic) | Generator varies doors, prizes and host behaviour; player chooses stay/switch over repeated rounds and is scored against the exact probability. |
 | Substitution Cipher Crack | pattern-recognition, deduction | The Devil's Plan: Code and cipher rounds (generic) | Decode a short sentence under a random letter substitution, with a few revealed letters and limited hint tokens. |
+| Secret Ballot Majority | strategy, probability | The Devil's Plan: Voting/alliance rounds (generic) | Several AI voters with hidden preference rules; pick votes or offers to secure a majority. |

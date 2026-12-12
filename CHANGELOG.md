@@ -6,3 +6,4 @@
 - 2026-12-09: added Toggle Grid (toggle-grid), inspired by The Devil's Plan lamp/switch logic rooms.
 - 2026-12-10: added Suspect Statements (liar-deduction), inspired by The Genius truth/lie deduction matches.
 - 2026-12-11: added Odd Coin Out (odd-coin), inspired by The Devil's Plan weighing/scale deduction rounds.
+- 2026-12-12: added River Crossing Planner (river-crossing), inspired by classic transport-constraint puzzles from escape/puzzle-room shows.

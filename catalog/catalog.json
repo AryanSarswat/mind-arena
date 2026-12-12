@@ -367,8 +367,8 @@
     },
     {
       "id": "river-crossing",
-      "title": "(idea) River Crossing Planner",
-      "status": "idea",
+      "title": "River Crossing Planner",
+      "status": "playable",
       "skills": [
         "deduction",
         "strategy"
@@ -377,11 +377,11 @@
         {
           "show": "Great Escape / puzzle-room shows",
           "game": "Classic transport-constraint puzzles (generic)",
-          "notes": "Boat with capacity and forbidden pairs; BFS solver gives the minimum trips."
+          "notes": "Generic river-crossing logic puzzle with neutral lettered items and random conflict graphs; BFS gives the minimum trips."
         }
       ],
-      "mechanic": "Move items across a river with a boat of limited capacity while forbidden pairs may not be left alone; generator picks conflict graphs and checks solvability by BFS.",
-      "practice": "Look for moves that bring an item back, and track which states are safe."
+      "mechanic": "Ferry N lettered items across a river in a boat holding the rower plus 1-2 items; forbidden pairs may not share a bank without the boat. Generator picks random conflict graphs and keeps those whose BFS minimum falls in a level-specific range; medium/hard cap the number of crossings.",
+      "practice": "Draw the conflicts as a graph, track the full state (positions + boat side), and expect to carry something back; avoid revisiting states."
     },
     {
       "id": "hat-deduction",
@@ -452,6 +452,24 @@
       ],
       "mechanic": "Decode a short sentence under a random letter substitution, with a few revealed letters and limited hint tokens.",
       "practice": "Start with one-letter words, double letters and common endings."
+    },
+    {
+      "id": "secret-vote",
+      "title": "Secret Ballot Majority",
+      "status": "idea",
+      "skills": [
+        "strategy",
+        "probability"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "Voting/alliance rounds (generic)",
+          "notes": "Anticipating AI voters with fixed tendencies to form a winning coalition."
+        }
+      ],
+      "mechanic": "Several AI voters with hidden preference rules; pick votes or offers to secure a majority.",
+      "practice": "Model each voter and look for the cheapest coalition."
     }
   ]
 }

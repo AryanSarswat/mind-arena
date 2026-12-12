@@ -15,4 +15,5 @@ window.MindArena.manifest = [
   'toggle-grid',
   'liar-deduction',
   'odd-coin',
+  'river-crossing',
 ];
