@@ -420,10 +420,11 @@
     },
     {
       "id": "monty-doors",
-      "title": "(idea) Door Switch Odds",
-      "status": "idea",
+      "title": "Door Switch Odds",
+      "status": "playable",
       "skills": [
-        "probability"
+        "probability",
+        "deduction"
       ],
       "sources": [
         {
@@ -432,8 +433,8 @@
           "notes": "Conditional-probability variants of the classic host-reveals-a-door problem."
         }
       ],
-      "mechanic": "Generator varies doors, prizes and host behaviour; player chooses stay/switch over repeated rounds and is scored against the exact probability.",
-      "practice": "Condition on what the host could have done, not only on what they did."
+      "mechanic": "Rounds of a host-opens-empty-doors problem with varying door counts and stated host behaviours (knowing, ignorant, lowest-numbered, only-when-wrong, only-when-right). Pick the best remaining door or 'no difference'; exact posteriors come from enumerating host choices per prize position and are re-checked with closed forms.",
+      "practice": "Condition on what the host could have done, not only on what they did: compare how likely the exact observation is under each prize position."
     },
     {
       "id": "pair-cipher",
@@ -470,6 +471,42 @@
       ],
       "mechanic": "Several AI voters with hidden preference rules; pick votes or offers to secure a majority.",
       "practice": "Model each voter and look for the cheapest coalition."
+    },
+    {
+      "id": "dice-race",
+      "title": "(idea) Dice Race Odds",
+      "status": "idea",
+      "skills": [
+        "probability",
+        "strategy"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Dice and chance-based matches (generic)",
+          "notes": "Choose between non-transitive dice or sum targets by exact odds; solo vs AI."
+        }
+      ],
+      "mechanic": "Pick one of several custom dice against an AI that then picks its best reply; scored by exact win probability (non-transitive dice lures).",
+      "practice": "Enumerate outcome pairs and compare win counts rather than averages."
+    },
+    {
+      "id": "number-sort-memory",
+      "title": "(idea) Hidden Card Ladder",
+      "status": "idea",
+      "skills": [
+        "memory",
+        "strategy"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "Card/number ordering rounds (generic)",
+          "notes": "Place face-down numbers in ascending order using partial reveals."
+        }
+      ],
+      "mechanic": "Reveal face-down numbered cards one at a time and place each in an irreversible slot of a rising row; maximise filled slots.",
+      "practice": "Use interval reasoning and expected gaps to choose slots."
     }
   ]
 }

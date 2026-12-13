@@ -9,12 +9,12 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
 - **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [River Crossing Planner](#river-crossing)
-- **Probability**: [Black & White](#black-white)
+- **Probability**: [Black & White](#black-white), [Door Switch Odds](#monty-doors)
 
-## Playable games (14)
+## Playable games (15)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -142,6 +142,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Draw the conflicts as a graph, track the full state (positions + boat side), and expect to carry something back; avoid revisiting states.
 - **Play:** `index.html#/river-crossing` · code: [`games/river-crossing.js`](../games/river-crossing.js)
 
+### Door Switch Odds
+<a id="monty-doors"></a>
+
+- **Skills:** Probability, Deduction & inference
+- **Inspired by:** The Genius: Probability-based elimination matches (generic)
+- **Mechanic:** Rounds of a host-opens-empty-doors problem with varying door counts and stated host behaviours (knowing, ignorant, lowest-numbered, only-when-wrong, only-when-right). Pick the best remaining door or 'no difference'; exact posteriors come from enumerating host choices per prize position and are re-checked with closed forms.
+- **How to get better:** Condition on what the host could have done, not only on what they did: compare how likely the exact observation is under each prize position.
+- **Play:** `index.html#/monty-doors` · code: [`games/monty-doors.js`](../games/monty-doors.js)
+
 ## Backlog (researched, not built yet)
 
 | Idea | Skills | Source | Mechanic |
@@ -154,6 +163,7 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Last Stone Loses | strategy | The Genius: Elimination-style stone/pile games (generic) | Misere Nim against an AI: the player taking the last object loses; generator varies heap sizes and allowed moves. |
 | Hat Reasoning | deduction | The Genius: Classic hat/colour-inference style matches (generic) | Several AI players see each other's hidden colours and announce whether they know their own; deduce your colour from the announcements. |
 | Sequence Memory Relay | memory, pattern-recognition | The Devil's Plan: Memory-based rooms (generic) | A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items. |
-| Door Switch Odds | probability | The Genius: Probability-based elimination matches (generic) | Generator varies doors, prizes and host behaviour; player chooses stay/switch over repeated rounds and is scored against the exact probability. |
 | Substitution Cipher Crack | pattern-recognition, deduction | The Devil's Plan: Code and cipher rounds (generic) | Decode a short sentence under a random letter substitution, with a few revealed letters and limited hint tokens. |
 | Secret Ballot Majority | strategy, probability | The Devil's Plan: Voting/alliance rounds (generic) | Several AI voters with hidden preference rules; pick votes or offers to secure a majority. |
+| Dice Race Odds | probability, strategy | The Genius: Dice and chance-based matches (generic) | Pick one of several custom dice against an AI that then picks its best reply; scored by exact win probability (non-transitive dice lures). |
+| Hidden Card Ladder | memory, strategy | The Devil's Plan: Card/number ordering rounds (generic) | Reveal face-down numbered cards one at a time and place each in an irreversible slot of a rising row; maximise filled slots. |
