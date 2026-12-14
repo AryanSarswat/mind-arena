@@ -11,10 +11,10 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid)
 - **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
-- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [River Crossing Planner](#river-crossing)
-- **Probability**: [Black & White](#black-white), [Door Switch Odds](#monty-doors)
+- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
+- **Probability**: [Black & White](#black-white), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
 
-## Playable games (15)
+## Playable games (16)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -151,6 +151,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Condition on what the host could have done, not only on what they did: compare how likely the exact observation is under each prize position.
 - **Play:** `index.html#/monty-doors` · code: [`games/monty-doors.js`](../games/monty-doors.js)
 
+### Dice Duel
+<a id="dice-race"></a>
+
+- **Skills:** Probability, Strategy & game theory
+- **Inspired by:** The Genius: Dice and chance-based matches (generic)
+- **Mechanic:** The AI claims one of 3-4 custom dice; reply with the die that has the highest exact win chance against it. Medium/hard add a lure: the highest-average die is not the best reply.
+- **How to get better:** Enumerate the 36 face pairs and count wins (draws as half) instead of comparing averages; remember dice can beat each other in a cycle.
+- **Play:** `index.html#/dice-race` · code: [`games/dice-race.js`](../games/dice-race.js)
+
 ## Backlog (researched, not built yet)
 
 | Idea | Skills | Source | Mechanic |
@@ -165,5 +174,6 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Sequence Memory Relay | memory, pattern-recognition | The Devil's Plan: Memory-based rooms (generic) | A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items. |
 | Substitution Cipher Crack | pattern-recognition, deduction | The Devil's Plan: Code and cipher rounds (generic) | Decode a short sentence under a random letter substitution, with a few revealed letters and limited hint tokens. |
 | Secret Ballot Majority | strategy, probability | The Devil's Plan: Voting/alliance rounds (generic) | Several AI voters with hidden preference rules; pick votes or offers to secure a majority. |
-| Dice Race Odds | probability, strategy | The Genius: Dice and chance-based matches (generic) | Pick one of several custom dice against an AI that then picks its best reply; scored by exact win probability (non-transitive dice lures). |
 | Hidden Card Ladder | memory, strategy | The Devil's Plan: Card/number ordering rounds (generic) | Reveal face-down numbered cards one at a time and place each in an irreversible slot of a rising row; maximise filled slots. |
+| Magic Square Fill | mental-math, deduction | The Genius: Number-grid deduction matches (generic) | Complete a partially filled 3x3/4x4 grid using each number once so all lines share the same sum. |
+| Sealed Bid Pot | strategy, probability | The Devil's Plan: Auction-style rounds (generic) | Each round, bid chips on a prize of known value against AI bidders with hidden profiles; the highest unique bid wins. |

@@ -474,8 +474,8 @@
     },
     {
       "id": "dice-race",
-      "title": "(idea) Dice Race Odds",
-      "status": "idea",
+      "title": "Dice Duel",
+      "status": "playable",
       "skills": [
         "probability",
         "strategy"
@@ -484,11 +484,11 @@
         {
           "show": "The Genius",
           "game": "Dice and chance-based matches (generic)",
-          "notes": "Choose between non-transitive dice or sum targets by exact odds; solo vs AI."
+          "notes": "Choose between non-transitive dice by exact odds; solo vs AI."
         }
       ],
-      "mechanic": "Pick one of several custom dice against an AI that then picks its best reply; scored by exact win probability (non-transitive dice lures).",
-      "practice": "Enumerate outcome pairs and compare win counts rather than averages."
+      "mechanic": "The AI claims one of 3-4 custom dice; reply with the die that has the highest exact win chance against it. Medium/hard add a lure: the highest-average die is not the best reply.",
+      "practice": "Enumerate the 36 face pairs and count wins (draws as half) instead of comparing averages; remember dice can beat each other in a cycle."
     },
     {
       "id": "number-sort-memory",
@@ -507,6 +507,42 @@
       ],
       "mechanic": "Reveal face-down numbered cards one at a time and place each in an irreversible slot of a rising row; maximise filled slots.",
       "practice": "Use interval reasoning and expected gaps to choose slots."
+    },
+    {
+      "id": "magic-square-fill",
+      "title": "(idea) Magic Square Fill",
+      "status": "idea",
+      "skills": [
+        "mental-math",
+        "deduction"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Number-grid deduction matches (generic)",
+          "notes": "Fill a partly revealed grid so rows, columns and diagonals share a sum."
+        }
+      ],
+      "mechanic": "Complete a partially filled 3x3/4x4 grid using each number once so all lines share the same sum.",
+      "practice": "Compute the line sum first, then fill from the most constrained line."
+    },
+    {
+      "id": "bid-the-pot",
+      "title": "(idea) Sealed Bid Pot",
+      "status": "idea",
+      "skills": [
+        "strategy",
+        "probability"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "Auction-style rounds (generic)",
+          "notes": "Hidden simultaneous bids with limited chips against AI profiles."
+        }
+      ],
+      "mechanic": "Each round, bid chips on a prize of known value against AI bidders with hidden profiles; the highest unique bid wins.",
+      "practice": "Infer opponent tendencies from past bids and budget chips across rounds."
     }
   ]
 }

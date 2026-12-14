@@ -17,4 +17,5 @@ window.MindArena.manifest = [
   'odd-coin',
   'river-crossing',
   'monty-doors',
+  'dice-race',
 ];
