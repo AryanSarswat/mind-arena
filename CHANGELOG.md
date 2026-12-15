@@ -9,3 +9,4 @@
 - 2026-12-12: added River Crossing Planner (river-crossing), inspired by classic transport-constraint puzzles from escape/puzzle-room shows.
 - 2026-12-13: added Door Switch Odds (monty-doors), inspired by The Genius probability-based elimination matches.
 - 2026-12-14: added Dice Duel (dice-race), inspired by The Genius dice and chance-based matches.
+- 2026-12-15: added Equal Lines (magic-square-fill), inspired by The Genius number-grid deduction matches.

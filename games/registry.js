@@ -18,4 +18,5 @@ window.MindArena.manifest = [
   'river-crossing',
   'monty-doors',
   'dice-race',
+  'magic-square-fill',
 ];

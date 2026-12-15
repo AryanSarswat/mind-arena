@@ -6,15 +6,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 
 ## By skill
 
-- **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines)
+- **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Equal Lines](#magic-square-fill)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Equal Lines](#magic-square-fill)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
 - **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
 - **Probability**: [Black & White](#black-white), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
 
-## Playable games (16)
+## Playable games (17)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -160,6 +160,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Enumerate the 36 face pairs and count wins (draws as half) instead of comparing averages; remember dice can beat each other in a cycle.
 - **Play:** `index.html#/dice-race` · code: [`games/dice-race.js`](../games/dice-race.js)
 
+### Equal Lines
+<a id="magic-square-fill"></a>
+
+- **Skills:** Mental math, Deduction & inference
+- **Inspired by:** The Genius: Number-grid deduction matches (generic)
+- **Mechanic:** Complete a partially filled 3x3/4x4 grid using each number once so all lines share the same sum.
+- **How to get better:** Compute the line sum first, then fill from the most constrained line.
+- **Play:** `index.html#/magic-square-fill` · code: [`games/magic-square-fill.js`](../games/magic-square-fill.js)
+
 ## Backlog (researched, not built yet)
 
 | Idea | Skills | Source | Mechanic |
@@ -175,5 +184,6 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Substitution Cipher Crack | pattern-recognition, deduction | The Devil's Plan: Code and cipher rounds (generic) | Decode a short sentence under a random letter substitution, with a few revealed letters and limited hint tokens. |
 | Secret Ballot Majority | strategy, probability | The Devil's Plan: Voting/alliance rounds (generic) | Several AI voters with hidden preference rules; pick votes or offers to secure a majority. |
 | Hidden Card Ladder | memory, strategy | The Devil's Plan: Card/number ordering rounds (generic) | Reveal face-down numbered cards one at a time and place each in an irreversible slot of a rising row; maximise filled slots. |
-| Magic Square Fill | mental-math, deduction | The Genius: Number-grid deduction matches (generic) | Complete a partially filled 3x3/4x4 grid using each number once so all lines share the same sum. |
 | Sealed Bid Pot | strategy, probability | The Devil's Plan: Auction-style rounds (generic) | Each round, bid chips on a prize of known value against AI bidders with hidden profiles; the highest unique bid wins. |
+| Cup Shuffle Tracker | memory, spatial | Various puzzle/variety shows: Shell-game tracking rounds (generic) | Several marked cups are swapped in a seeded sequence; name where each marked item ends up. Speed and swap count rise per level. |
+| Weighted Coalition Vote | strategy, deduction | The Genius: Alliance and voting matches (generic) | Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers. |

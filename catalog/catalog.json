@@ -510,8 +510,8 @@
     },
     {
       "id": "magic-square-fill",
-      "title": "(idea) Magic Square Fill",
-      "status": "idea",
+      "title": "Equal Lines",
+      "status": "playable",
       "skills": [
         "mental-math",
         "deduction"
@@ -543,6 +543,42 @@
       ],
       "mechanic": "Each round, bid chips on a prize of known value against AI bidders with hidden profiles; the highest unique bid wins.",
       "practice": "Infer opponent tendencies from past bids and budget chips across rounds."
+    },
+    {
+      "id": "cup-shuffle-track",
+      "title": "(idea) Cup Shuffle Tracker",
+      "status": "idea",
+      "skills": [
+        "memory",
+        "spatial"
+      ],
+      "sources": [
+        {
+          "show": "Various puzzle/variety shows",
+          "game": "Shell-game tracking rounds (generic)",
+          "notes": "Follow hidden items through a series of swaps."
+        }
+      ],
+      "mechanic": "Several marked cups are swapped in a seeded sequence; name where each marked item ends up. Speed and swap count rise per level.",
+      "practice": "Track permutations as a running mapping rather than following images; chunk swaps in pairs."
+    },
+    {
+      "id": "weighted-vote-majority",
+      "title": "(idea) Weighted Coalition Vote",
+      "status": "idea",
+      "skills": [
+        "strategy",
+        "deduction"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Alliance and voting matches (generic)",
+          "notes": "Players with unequal votes form coalitions to reach a threshold."
+        }
+      ],
+      "mechanic": "Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers.",
+      "practice": "Identify pivotal players and compare coalition cost per vote."
     }
   ]
 }
