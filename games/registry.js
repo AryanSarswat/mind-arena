@@ -19,4 +19,5 @@ window.MindArena.manifest = [
   'monty-doors',
   'dice-race',
   'magic-square-fill',
+  'lowest-unique',
 ];

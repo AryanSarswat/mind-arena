@@ -314,8 +314,8 @@
     },
     {
       "id": "lowest-unique",
-      "title": "(idea) Lowest Unique Bid",
-      "status": "idea",
+      "title": "Lowest Unique Bid",
+      "status": "playable",
       "skills": [
         "strategy",
         "probability"
@@ -323,12 +323,12 @@
       "sources": [
         {
           "show": "The Genius",
-          "game": "Several minority/unique-number games",
-          "notes": "Pick a number; lowest unique number wins."
+          "game": "Unique-number minority games (various seasons)",
+          "notes": "Pick a number; the lowest number chosen by exactly one player wins."
         }
       ],
-      "mechanic": "Play rounds against AI bots with different behaviour profiles; infer their tendencies.",
-      "practice": "Level-k thinking and opponent modelling."
+      "mechanic": "Each round you and several bots with fixed habits pick a number from 1 to max; the lowest unique pick wins. Habits are listed (easy), hinted (medium) or hidden and inferred from revealed picks (hard). Graded on exact winning chance vs the best number.",
+      "practice": "Level-k thinking, opponent modelling and exact probability of 'empty and unblocked' numbers."
     },
     {
       "id": "liar-deduction",
@@ -579,6 +579,42 @@
       ],
       "mechanic": "Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers.",
       "practice": "Identify pivotal players and compare coalition cost per vote."
+    },
+    {
+      "id": "prisoner-rounds",
+      "title": "(idea) Repeated Trust Dilemma",
+      "status": "idea",
+      "skills": [
+        "strategy",
+        "probability"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Cooperate/betray style negotiation matches",
+          "notes": "Repeated trade-off between sharing and betraying."
+        }
+      ],
+      "mechanic": "Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff.",
+      "practice": "Opponent modelling and repeated-game strategy."
+    },
+    {
+      "id": "sum-rows-hidden",
+      "title": "(idea) Hidden Sum Rows",
+      "status": "idea",
+      "skills": [
+        "deduction",
+        "mental-math"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Number-clue deduction matches",
+          "notes": "Infer hidden digits from row/column sum clues."
+        }
+      ],
+      "mechanic": "A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values.",
+      "practice": "Constraint reasoning with arithmetic."
     }
   ]
 }

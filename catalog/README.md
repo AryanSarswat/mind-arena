@@ -11,10 +11,10 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid)
 - **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Equal Lines](#magic-square-fill)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
-- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
-- **Probability**: [Black & White](#black-white), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
+- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
+- **Probability**: [Black & White](#black-white), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
 
-## Playable games (17)
+## Playable games (18)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -124,6 +124,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Each weighing has three outcomes, so k weighings separate at most 3^k cases; split suspects into thirds and mix heavy-if-odd and light-if-odd coins in later weighings.
 - **Play:** `index.html#/odd-coin` · code: [`games/odd-coin.js`](../games/odd-coin.js)
 
+### Lowest Unique Bid
+<a id="lowest-unique"></a>
+
+- **Skills:** Strategy & game theory, Probability
+- **Inspired by:** The Genius: Unique-number minority games (various seasons)
+- **Mechanic:** Each round you and several bots with fixed habits pick a number from 1 to max; the lowest unique pick wins. Habits are listed (easy), hinted (medium) or hidden and inferred from revealed picks (hard). Graded on exact winning chance vs the best number.
+- **How to get better:** Level-k thinking, opponent modelling and exact probability of 'empty and unblocked' numbers.
+- **Play:** `index.html#/lowest-unique` · code: [`games/lowest-unique.js`](../games/lowest-unique.js)
+
 ### Suspect Statements
 <a id="liar-deduction"></a>
 
@@ -177,7 +186,6 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | 1-2-3 Card Duel | strategy | The Genius S1: 1,2,3 Game | Simultaneous card play against an AI with hand-management constraints. |
 | Open or Pass sequence | mental-math, probability | The Genius S1: Open, Pass | Accept or pass revealed cards to build the best arithmetic sequence under uncertainty. |
 | Blind Five-in-a-Row | memory, spatial, strategy | The Devil's Plan S1: Blind five-in-a-row (hidden prison game) | Play coordinates on a hidden board against an AI; only move announcements are shown. |
-| Lowest Unique Bid | strategy, probability | The Genius: Several minority/unique-number games | Play rounds against AI bots with different behaviour profiles; infer their tendencies. |
 | Last Stone Loses | strategy | The Genius: Elimination-style stone/pile games (generic) | Misere Nim against an AI: the player taking the last object loses; generator varies heap sizes and allowed moves. |
 | Hat Reasoning | deduction | The Genius: Classic hat/colour-inference style matches (generic) | Several AI players see each other's hidden colours and announce whether they know their own; deduce your colour from the announcements. |
 | Sequence Memory Relay | memory, pattern-recognition | The Devil's Plan: Memory-based rooms (generic) | A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items. |
@@ -187,3 +195,5 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Sealed Bid Pot | strategy, probability | The Devil's Plan: Auction-style rounds (generic) | Each round, bid chips on a prize of known value against AI bidders with hidden profiles; the highest unique bid wins. |
 | Cup Shuffle Tracker | memory, spatial | Various puzzle/variety shows: Shell-game tracking rounds (generic) | Several marked cups are swapped in a seeded sequence; name where each marked item ends up. Speed and swap count rise per level. |
 | Weighted Coalition Vote | strategy, deduction | The Genius: Alliance and voting matches (generic) | Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers. |
+| Repeated Trust Dilemma | strategy, probability | The Genius: Cooperate/betray style negotiation matches | Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff. |
+| Hidden Sum Rows | deduction, mental-math | The Genius: Number-clue deduction matches | A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values. |
