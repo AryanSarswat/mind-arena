@@ -20,4 +20,5 @@ window.MindArena.manifest = [
   'dice-race',
   'magic-square-fill',
   'lowest-unique',
+  'pair-cipher',
 ];

@@ -7,14 +7,14 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 ## By skill
 
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Equal Lines](#magic-square-fill)
-- **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter)
+- **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter), [Letter Swap Cipher](#pair-cipher)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Equal Lines](#magic-square-fill)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
 - **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
 - **Probability**: [Black & White](#black-white), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
 
-## Playable games (18)
+## Playable games (19)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -160,6 +160,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Condition on what the host could have done, not only on what they did: compare how likely the exact observation is under each prize position.
 - **Play:** `index.html#/monty-doors` · code: [`games/monty-doors.js`](../games/monty-doors.js)
 
+### Letter Swap Cipher
+<a id="pair-cipher"></a>
+
+- **Skills:** Pattern recognition, Deduction & inference
+- **Inspired by:** The Devil's Plan: Code and cipher rounds (generic)
+- **Mechanic:** A short message from a fixed vocabulary is encoded with a random derangement of the alphabet. The generator guarantees a unique decoding with a backtracking solver (word patterns + one-to-one letter map), reveals a few letters, and gives limited hint tokens. Easy shows a word bank; hard hides frequency counts.
+- **How to get better:** Start with word shapes (repeated-letter patterns) and long words, then propagate each fixed letter through every other word; never let two coded letters share a plain letter.
+- **Play:** `index.html#/pair-cipher` · code: [`games/pair-cipher.js`](../games/pair-cipher.js)
+
 ### Dice Duel
 <a id="dice-race"></a>
 
@@ -189,7 +198,6 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Last Stone Loses | strategy | The Genius: Elimination-style stone/pile games (generic) | Misere Nim against an AI: the player taking the last object loses; generator varies heap sizes and allowed moves. |
 | Hat Reasoning | deduction | The Genius: Classic hat/colour-inference style matches (generic) | Several AI players see each other's hidden colours and announce whether they know their own; deduce your colour from the announcements. |
 | Sequence Memory Relay | memory, pattern-recognition | The Devil's Plan: Memory-based rooms (generic) | A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items. |
-| Substitution Cipher Crack | pattern-recognition, deduction | The Devil's Plan: Code and cipher rounds (generic) | Decode a short sentence under a random letter substitution, with a few revealed letters and limited hint tokens. |
 | Secret Ballot Majority | strategy, probability | The Devil's Plan: Voting/alliance rounds (generic) | Several AI voters with hidden preference rules; pick votes or offers to secure a majority. |
 | Hidden Card Ladder | memory, strategy | The Devil's Plan: Card/number ordering rounds (generic) | Reveal face-down numbered cards one at a time and place each in an irreversible slot of a rising row; maximise filled slots. |
 | Sealed Bid Pot | strategy, probability | The Devil's Plan: Auction-style rounds (generic) | Each round, bid chips on a prize of known value against AI bidders with hidden profiles; the highest unique bid wins. |
@@ -197,3 +205,4 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Weighted Coalition Vote | strategy, deduction | The Genius: Alliance and voting matches (generic) | Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers. |
 | Repeated Trust Dilemma | strategy, probability | The Genius: Cooperate/betray style negotiation matches | Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff. |
 | Hidden Sum Rows | deduction, mental-math | The Genius: Number-clue deduction matches | A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values. |
+| Shell Tracker | memory, spatial | The Genius: Memory/tracking matches (generic) | Track one or more marked cups through a seeded sequence of pairwise swaps, then name final positions. |

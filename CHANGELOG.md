@@ -11,3 +11,4 @@
 - 2026-12-14: added Dice Duel (dice-race), inspired by The Genius dice and chance-based matches.
 - 2026-12-15: added Equal Lines (magic-square-fill), inspired by The Genius number-grid deduction matches.
 - 2026-12-16: added Lowest Unique Bid (lowest-unique), inspired by The Genius unique-number minority games.
+- 2026-12-16: added Letter Swap Cipher (pair-cipher), inspired by The Devil's Plan code and cipher rounds.

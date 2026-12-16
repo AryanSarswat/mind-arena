@@ -438,8 +438,8 @@
     },
     {
       "id": "pair-cipher",
-      "title": "(idea) Substitution Cipher Crack",
-      "status": "idea",
+      "title": "Letter Swap Cipher",
+      "status": "playable",
       "skills": [
         "pattern-recognition",
         "deduction"
@@ -451,8 +451,8 @@
           "notes": "Short substitution ciphers solved by frequency and word-shape reasoning."
         }
       ],
-      "mechanic": "Decode a short sentence under a random letter substitution, with a few revealed letters and limited hint tokens.",
-      "practice": "Start with one-letter words, double letters and common endings."
+      "mechanic": "A short message from a fixed vocabulary is encoded with a random derangement of the alphabet. The generator guarantees a unique decoding with a backtracking solver (word patterns + one-to-one letter map), reveals a few letters, and gives limited hint tokens. Easy shows a word bank; hard hides frequency counts.",
+      "practice": "Start with word shapes (repeated-letter patterns) and long words, then propagate each fixed letter through every other word; never let two coded letters share a plain letter."
     },
     {
       "id": "secret-vote",
@@ -615,6 +615,24 @@
       ],
       "mechanic": "A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values.",
       "practice": "Constraint reasoning with arithmetic."
+    },
+    {
+      "id": "cup-shuffle-track",
+      "title": "(idea) Shell Tracker",
+      "status": "idea",
+      "skills": [
+        "memory",
+        "spatial"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Memory/tracking matches (generic)",
+          "notes": "Follow a hidden item through a series of swaps; generator varies swap count, speed and decoys."
+        }
+      ],
+      "mechanic": "Track one or more marked cups through a seeded sequence of pairwise swaps, then name final positions.",
+      "practice": "Maintain a running permutation in your head instead of following with your eyes."
     }
   ]
 }
