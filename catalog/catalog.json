@@ -546,21 +546,21 @@
     },
     {
       "id": "cup-shuffle-track",
-      "title": "(idea) Cup Shuffle Tracker",
-      "status": "idea",
+      "title": "Cup Swap Tracker",
+      "status": "playable",
       "skills": [
         "memory",
         "spatial"
       ],
       "sources": [
         {
-          "show": "Various puzzle/variety shows",
-          "game": "Shell-game tracking rounds (generic)",
-          "notes": "Follow hidden items through a series of swaps."
+          "show": "The Genius",
+          "game": "Memory/tracking matches (generic)",
+          "notes": "Follow hidden items through a series of swaps; generator varies cups, balls, swap count, speed and three-way rotations."
         }
       ],
-      "mechanic": "Several marked cups are swapped in a seeded sequence; name where each marked item ends up. Speed and swap count rise per level.",
-      "practice": "Track permutations as a running mapping rather than following images; chunk swaps in pairs."
+      "mechanic": "Several marked balls sit under cups, then the cups are covered and shuffled by a seeded sequence of swaps (and on hard, three-cup rotations). Name the final cup of every ball.",
+      "practice": "Keep a running mapping (ball -> position) and update it per move instead of following cups with your eyes; chunk swaps and watch for swaps that don't touch your balls."
     },
     {
       "id": "weighted-vote-majority",
@@ -615,24 +615,6 @@
       ],
       "mechanic": "A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values.",
       "practice": "Constraint reasoning with arithmetic."
-    },
-    {
-      "id": "cup-shuffle-track",
-      "title": "(idea) Shell Tracker",
-      "status": "idea",
-      "skills": [
-        "memory",
-        "spatial"
-      ],
-      "sources": [
-        {
-          "show": "The Genius",
-          "game": "Memory/tracking matches (generic)",
-          "notes": "Follow a hidden item through a series of swaps; generator varies swap count, speed and decoys."
-        }
-      ],
-      "mechanic": "Track one or more marked cups through a seeded sequence of pairwise swaps, then name final positions.",
-      "practice": "Maintain a running permutation in your head instead of following with your eyes."
     }
   ]
 }

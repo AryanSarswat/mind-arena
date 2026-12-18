@@ -8,13 +8,13 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Equal Lines](#magic-square-fill)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter), [Letter Swap Cipher](#pair-cipher)
-- **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid)
+- **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track)
 - **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
-- **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter)
+- **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track)
 - **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
 - **Probability**: [Black & White](#black-white), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
 
-## Playable games (19)
+## Playable games (20)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -187,6 +187,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Compute the line sum first, then fill from the most constrained line.
 - **Play:** `index.html#/magic-square-fill` · code: [`games/magic-square-fill.js`](../games/magic-square-fill.js)
 
+### Cup Swap Tracker
+<a id="cup-shuffle-track"></a>
+
+- **Skills:** Working memory, Spatial reasoning
+- **Inspired by:** The Genius: Memory/tracking matches (generic)
+- **Mechanic:** Several marked balls sit under cups, then the cups are covered and shuffled by a seeded sequence of swaps (and on hard, three-cup rotations). Name the final cup of every ball.
+- **How to get better:** Keep a running mapping (ball -> position) and update it per move instead of following cups with your eyes; chunk swaps and watch for swaps that don't touch your balls.
+- **Play:** `index.html#/cup-shuffle-track` · code: [`games/cup-shuffle-track.js`](../games/cup-shuffle-track.js)
+
 ## Backlog (researched, not built yet)
 
 | Idea | Skills | Source | Mechanic |
@@ -201,8 +210,6 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Secret Ballot Majority | strategy, probability | The Devil's Plan: Voting/alliance rounds (generic) | Several AI voters with hidden preference rules; pick votes or offers to secure a majority. |
 | Hidden Card Ladder | memory, strategy | The Devil's Plan: Card/number ordering rounds (generic) | Reveal face-down numbered cards one at a time and place each in an irreversible slot of a rising row; maximise filled slots. |
 | Sealed Bid Pot | strategy, probability | The Devil's Plan: Auction-style rounds (generic) | Each round, bid chips on a prize of known value against AI bidders with hidden profiles; the highest unique bid wins. |
-| Cup Shuffle Tracker | memory, spatial | Various puzzle/variety shows: Shell-game tracking rounds (generic) | Several marked cups are swapped in a seeded sequence; name where each marked item ends up. Speed and swap count rise per level. |
 | Weighted Coalition Vote | strategy, deduction | The Genius: Alliance and voting matches (generic) | Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers. |
 | Repeated Trust Dilemma | strategy, probability | The Genius: Cooperate/betray style negotiation matches | Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff. |
 | Hidden Sum Rows | deduction, mental-math | The Genius: Number-clue deduction matches | A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values. |
-| Shell Tracker | memory, spatial | The Genius: Memory/tracking matches (generic) | Track one or more marked cups through a seeded sequence of pairwise swaps, then name final positions. |

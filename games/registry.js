@@ -21,4 +21,5 @@ window.MindArena.manifest = [
   'magic-square-fill',
   'lowest-unique',
   'pair-cipher',
+  'cup-shuffle-track',
 ];
