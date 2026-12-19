@@ -22,4 +22,5 @@ window.MindArena.manifest = [
   'lowest-unique',
   'pair-cipher',
   'cup-shuffle-track',
+  'forehead-odds',
 ];

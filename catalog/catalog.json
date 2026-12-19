@@ -237,9 +237,9 @@
       "practice": "Each weighing has three outcomes, so k weighings separate at most 3^k cases; split suspects into thirds and mix heavy-if-odd and light-if-odd coins in later weighings."
     },
     {
-      "id": "indian-poker",
-      "title": "(idea) Forehead Card Odds",
-      "status": "idea",
+      "id": "forehead-odds",
+      "title": "Forehead Card Odds",
+      "status": "playable",
       "skills": [
         "probability",
         "strategy"
@@ -247,13 +247,12 @@
       "sources": [
         {
           "show": "The Genius",
-          "season": "S1",
           "game": "Indian Poker (death match)",
-          "notes": "See opponent's card, not your own; bet and bluff."
+          "notes": "See the rival's card but not your own; bet or fold. Rules paraphrased; no show assets used."
         }
       ],
-      "mechanic": "Estimate the probability your hidden card beats the visible one given cards already used; decide bet/fold.",
-      "practice": "Card counting and conditional probability."
+      "mechanic": "Hidden own card vs visible rival card with face-up discards. Compute P(win) from the unseen pool (ties count half), compare with the pot odds, and call or fold over several hands. Generator rejects near-zero-EV hands; easy lists the pool, medium/hard make you count it with more discards and tighter margins.",
+      "practice": "Count beating cards over unseen cards, then call only if p > risk/(risk+prize); update for every discard."
     },
     {
       "id": "one-two-three",

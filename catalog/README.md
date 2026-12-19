@@ -11,10 +11,10 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track)
 - **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track)
-- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
-- **Probability**: [Black & White](#black-white), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
+- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
+- **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
 
-## Playable games (20)
+## Playable games (21)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -124,6 +124,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Each weighing has three outcomes, so k weighings separate at most 3^k cases; split suspects into thirds and mix heavy-if-odd and light-if-odd coins in later weighings.
 - **Play:** `index.html#/odd-coin` · code: [`games/odd-coin.js`](../games/odd-coin.js)
 
+### Forehead Card Odds
+<a id="forehead-odds"></a>
+
+- **Skills:** Probability, Strategy & game theory
+- **Inspired by:** The Genius: Indian Poker (death match)
+- **Mechanic:** Hidden own card vs visible rival card with face-up discards. Compute P(win) from the unseen pool (ties count half), compare with the pot odds, and call or fold over several hands. Generator rejects near-zero-EV hands; easy lists the pool, medium/hard make you count it with more discards and tighter margins.
+- **How to get better:** Count beating cards over unseen cards, then call only if p > risk/(risk+prize); update for every discard.
+- **Play:** `index.html#/forehead-odds` · code: [`games/forehead-odds.js`](../games/forehead-odds.js)
+
 ### Lowest Unique Bid
 <a id="lowest-unique"></a>
 
@@ -200,7 +209,6 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 
 | Idea | Skills | Source | Mechanic |
 |---|---|---|---|
-| Forehead Card Odds | probability, strategy | The Genius S1: Indian Poker (death match) | Estimate the probability your hidden card beats the visible one given cards already used; decide bet/fold. |
 | 1-2-3 Card Duel | strategy | The Genius S1: 1,2,3 Game | Simultaneous card play against an AI with hand-management constraints. |
 | Open or Pass sequence | mental-math, probability | The Genius S1: Open, Pass | Accept or pass revealed cards to build the best arithmetic sequence under uncertainty. |
 | Blind Five-in-a-Row | memory, spatial, strategy | The Devil's Plan S1: Blind five-in-a-row (hidden prison game) | Play coordinates on a hidden board against an AI; only move announcements are shown. |

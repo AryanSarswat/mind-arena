@@ -13,3 +13,4 @@
 - 2026-12-16: added Lowest Unique Bid (lowest-unique), inspired by The Genius unique-number minority games.
 - 2026-12-16: added Letter Swap Cipher (pair-cipher), inspired by The Devil's Plan code and cipher rounds.
 - 2026-12-18: added Cup Swap Tracker (cup-shuffle-track), inspired by The Genius memory/tracking matches.
+- 2026-12-19: added Forehead Card Odds (forehead-odds), inspired by The Genius (Indian Poker).
