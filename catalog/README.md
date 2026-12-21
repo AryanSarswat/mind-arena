@@ -6,15 +6,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 
 ## By skill
 
-- **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Equal Lines](#magic-square-fill)
+- **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Take or Wait](#open-pass), [Equal Lines](#magic-square-fill)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter), [Letter Swap Cipher](#pair-cipher)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track)
 - **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track)
 - **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
-- **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
+- **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Take or Wait](#open-pass), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
 
-## Playable games (21)
+## Playable games (22)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -133,6 +133,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Count beating cards over unseen cards, then call only if p > risk/(risk+prize); update for every discard.
 - **Play:** `index.html#/forehead-odds` · code: [`games/forehead-odds.js`](../games/forehead-odds.js)
 
+### Take or Wait
+<a id="open-pass"></a>
+
+- **Skills:** Mental math, Probability
+- **Inspired by:** The Genius S1: Open, Pass
+- **Mechanic:** A known deck is revealed one card at a time. Keep the card (its value is your score) or pass, paying a fee on hard, with a limited number of offers. The generator solves the stopping problem exactly by backward induction over the unseen cards and rejects near-ties; easy/medium list the unseen cards, hard hides them and adds a pass fee.
+- **How to get better:** Work backwards: with one card left waiting is worth the average of the unseen cards; keep a card only if it beats the value of waiting, and update the average as cards are shown.
+- **Play:** `index.html#/open-pass` · code: [`games/open-pass.js`](../games/open-pass.js)
+
 ### Lowest Unique Bid
 <a id="lowest-unique"></a>
 
@@ -210,7 +219,6 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Idea | Skills | Source | Mechanic |
 |---|---|---|---|
 | 1-2-3 Card Duel | strategy | The Genius S1: 1,2,3 Game | Simultaneous card play against an AI with hand-management constraints. |
-| Open or Pass sequence | mental-math, probability | The Genius S1: Open, Pass | Accept or pass revealed cards to build the best arithmetic sequence under uncertainty. |
 | Blind Five-in-a-Row | memory, spatial, strategy | The Devil's Plan S1: Blind five-in-a-row (hidden prison game) | Play coordinates on a hidden board against an AI; only move announcements are shown. |
 | Last Stone Loses | strategy | The Genius: Elimination-style stone/pile games (generic) | Misere Nim against an AI: the player taking the last object loses; generator varies heap sizes and allowed moves. |
 | Hat Reasoning | deduction | The Genius: Classic hat/colour-inference style matches (generic) | Several AI players see each other's hidden colours and announce whether they know their own; deduce your colour from the announcements. |

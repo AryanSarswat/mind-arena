@@ -23,4 +23,5 @@ window.MindArena.manifest = [
   'pair-cipher',
   'cup-shuffle-track',
   'forehead-odds',
+  'open-pass',
 ];

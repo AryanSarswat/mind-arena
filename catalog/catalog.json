@@ -274,8 +274,8 @@
     },
     {
       "id": "open-pass",
-      "title": "(idea) Open or Pass sequence",
-      "status": "idea",
+      "title": "Take or Wait",
+      "status": "playable",
       "skills": [
         "mental-math",
         "probability"
@@ -285,11 +285,11 @@
           "show": "The Genius",
           "season": "S1",
           "game": "Open, Pass",
-          "notes": "Pick cards from a deck to build a 10-card arithmetic sequence with the highest total."
+          "notes": "Cards are revealed from a deck and each must be placed or passed on; inspires this simplified single-card optimal-stopping version."
         }
       ],
-      "mechanic": "Accept or pass revealed cards to build the best arithmetic sequence under uncertainty.",
-      "practice": "Optimal stopping and expected value."
+      "mechanic": "A known deck is revealed one card at a time. Keep the card (its value is your score) or pass, paying a fee on hard, with a limited number of offers. The generator solves the stopping problem exactly by backward induction over the unseen cards and rejects near-ties; easy/medium list the unseen cards, hard hides them and adds a pass fee.",
+      "practice": "Work backwards: with one card left waiting is worth the average of the unseen cards; keep a card only if it beats the value of waiting, and update the average as cards are shown."
     },
     {
       "id": "blind-gomoku",
