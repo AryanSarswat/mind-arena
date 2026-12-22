@@ -15,3 +15,4 @@
 - 2026-12-18: added Cup Swap Tracker (cup-shuffle-track), inspired by The Genius memory/tracking matches.
 - 2026-12-19: added Forehead Card Odds (forehead-odds), inspired by The Genius (Indian Poker).
 - 2026-12-21: added Take or Wait (open-pass), inspired by The Genius (Open, Pass).
+- 2026-12-22: added Hat Reasoning (hat-reasoning), inspired by The Genius hat/colour inference matches.

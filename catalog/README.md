@@ -9,12 +9,12 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Take or Wait](#open-pass), [Equal Lines](#magic-square-fill)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter), [Letter Swap Cipher](#pair-cipher)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Hat Reasoning](#hat-reasoning), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track)
 - **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
 - **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Take or Wait](#open-pass), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
 
-## Playable games (22)
+## Playable games (23)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -133,6 +133,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Count beating cards over unseen cards, then call only if p > risk/(risk+prize); update for every discard.
 - **Play:** `index.html#/forehead-odds` · code: [`games/forehead-odds.js`](../games/forehead-odds.js)
 
+### Hat Reasoning
+<a id="hat-reasoning"></a>
+
+- **Skills:** Deduction & inference
+- **Inspired by:** The Genius: Hat/colour inference matches (generic)
+- **Mechanic:** Players wear dark or light hats and see everyone's but their own. An announcement gives a minimum number of dark hats; each round everyone says whether they know their own colour. Given the other players' answers per round, deduce your own hat. Generator simulates the possible-worlds reasoning exactly and keeps cases where you first know on a chosen round; harder levels have more players and later rounds.
+- **How to get better:** Treat each 'I don't know' as eliminating worlds: ask what you would see in the other players' answers if your hat were dark vs light, and find the round where those two stories differ.
+- **Play:** `index.html#/hat-reasoning` · code: [`games/hat-reasoning.js`](../games/hat-reasoning.js)
+
 ### Take or Wait
 <a id="open-pass"></a>
 
@@ -221,7 +230,6 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | 1-2-3 Card Duel | strategy | The Genius S1: 1,2,3 Game | Simultaneous card play against an AI with hand-management constraints. |
 | Blind Five-in-a-Row | memory, spatial, strategy | The Devil's Plan S1: Blind five-in-a-row (hidden prison game) | Play coordinates on a hidden board against an AI; only move announcements are shown. |
 | Last Stone Loses | strategy | The Genius: Elimination-style stone/pile games (generic) | Misere Nim against an AI: the player taking the last object loses; generator varies heap sizes and allowed moves. |
-| Hat Reasoning | deduction | The Genius: Classic hat/colour-inference style matches (generic) | Several AI players see each other's hidden colours and announce whether they know their own; deduce your colour from the announcements. |
 | Sequence Memory Relay | memory, pattern-recognition | The Devil's Plan: Memory-based rooms (generic) | A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items. |
 | Secret Ballot Majority | strategy, probability | The Devil's Plan: Voting/alliance rounds (generic) | Several AI voters with hidden preference rules; pick votes or offers to secure a majority. |
 | Hidden Card Ladder | memory, strategy | The Devil's Plan: Card/number ordering rounds (generic) | Reveal face-down numbered cards one at a time and place each in an irreversible slot of a rising row; maximise filled slots. |

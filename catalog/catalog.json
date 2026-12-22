@@ -255,6 +255,23 @@
       "practice": "Count beating cards over unseen cards, then call only if p > risk/(risk+prize); update for every discard."
     },
     {
+      "id": "hat-reasoning",
+      "title": "Hat Reasoning",
+      "status": "playable",
+      "skills": [
+        "deduction"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Hat/colour inference matches (generic)",
+          "notes": "Classic 'wise men / muddy children' inference: players see others' hats but not their own and reason from who says 'I know' each round. Paraphrased, original UI."
+        }
+      ],
+      "mechanic": "Players wear dark or light hats and see everyone's but their own. An announcement gives a minimum number of dark hats; each round everyone says whether they know their own colour. Given the other players' answers per round, deduce your own hat. Generator simulates the possible-worlds reasoning exactly and keeps cases where you first know on a chosen round; harder levels have more players and later rounds.",
+      "practice": "Treat each 'I don't know' as eliminating worlds: ask what you would see in the other players' answers if your hat were dark vs light, and find the round where those two stories differ."
+    },
+    {
       "id": "one-two-three",
       "title": "(idea) 1-2-3 Card Duel",
       "status": "idea",
@@ -381,23 +398,6 @@
       ],
       "mechanic": "Ferry N lettered items across a river in a boat holding the rower plus 1-2 items; forbidden pairs may not share a bank without the boat. Generator picks random conflict graphs and keeps those whose BFS minimum falls in a level-specific range; medium/hard cap the number of crossings.",
       "practice": "Draw the conflicts as a graph, track the full state (positions + boat side), and expect to carry something back; avoid revisiting states."
-    },
-    {
-      "id": "hat-deduction",
-      "title": "(idea) Hat Reasoning",
-      "status": "idea",
-      "skills": [
-        "deduction"
-      ],
-      "sources": [
-        {
-          "show": "The Genius",
-          "game": "Classic hat/colour-inference style matches (generic)",
-          "notes": "Players see others' marks but not their own and reason from what others fail to say."
-        }
-      ],
-      "mechanic": "Several AI players see each other's hidden colours and announce whether they know their own; deduce your colour from the announcements.",
-      "practice": "Treat each 'I don't know' as information that eliminates possibilities for others."
     },
     {
       "id": "lights-sequence",

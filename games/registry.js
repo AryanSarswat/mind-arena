@@ -24,4 +24,5 @@ window.MindArena.manifest = [
   'cup-shuffle-track',
   'forehead-odds',
   'open-pass',
+  'hat-reasoning',
 ];
