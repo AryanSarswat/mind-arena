@@ -25,4 +25,5 @@ window.MindArena.manifest = [
   'forehead-odds',
   'open-pass',
   'hat-reasoning',
+  'number-sort-memory',
 ];

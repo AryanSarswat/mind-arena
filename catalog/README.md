@@ -11,10 +11,10 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track)
 - **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Hat Reasoning](#hat-reasoning), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track)
-- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race)
-- **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Take or Wait](#open-pass), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race)
+- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory)
+- **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Take or Wait](#open-pass), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory)
 
-## Playable games (23)
+## Playable games (24)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -205,6 +205,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Enumerate the 36 face pairs and count wins (draws as half) instead of comparing averages; remember dice can beat each other in a cycle.
 - **Play:** `index.html#/dice-race` · code: [`games/dice-race.js`](../games/dice-race.js)
 
+### Hidden Card Ladder
+<a id="number-sort-memory"></a>
+
+- **Skills:** Probability, Strategy & game theory
+- **Inspired by:** The Devil's Plan: Card/number ordering rounds (generic)
+- **Mechanic:** Cards from a 1..M deck are dealt one at a time; place each in an empty slot of a strictly rising row (final) or discard it. Fill enough slots. Hard hides the seen-card list.
+- **How to get better:** Give each slot a target band of the range, place only cards near the band centre, and keep room for the middle slots.
+- **Play:** `index.html#/number-sort-memory` · code: [`games/number-sort-memory.js`](../games/number-sort-memory.js)
+
 ### Equal Lines
 <a id="magic-square-fill"></a>
 
@@ -232,8 +241,9 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Last Stone Loses | strategy | The Genius: Elimination-style stone/pile games (generic) | Misere Nim against an AI: the player taking the last object loses; generator varies heap sizes and allowed moves. |
 | Sequence Memory Relay | memory, pattern-recognition | The Devil's Plan: Memory-based rooms (generic) | A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items. |
 | Secret Ballot Majority | strategy, probability | The Devil's Plan: Voting/alliance rounds (generic) | Several AI voters with hidden preference rules; pick votes or offers to secure a majority. |
-| Hidden Card Ladder | memory, strategy | The Devil's Plan: Card/number ordering rounds (generic) | Reveal face-down numbered cards one at a time and place each in an irreversible slot of a rising row; maximise filled slots. |
 | Sealed Bid Pot | strategy, probability | The Devil's Plan: Auction-style rounds (generic) | Each round, bid chips on a prize of known value against AI bidders with hidden profiles; the highest unique bid wins. |
 | Weighted Coalition Vote | strategy, deduction | The Genius: Alliance and voting matches (generic) | Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers. |
 | Repeated Trust Dilemma | strategy, probability | The Genius: Cooperate/betray style negotiation matches | Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff. |
 | Hidden Sum Rows | deduction, mental-math | The Genius: Number-clue deduction matches | A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values. |
+| Mirror Pattern Grid | spatial, pattern-recognition | The Devil's Plan: Pattern/symmetry rooms (generic) | A partly filled grid obeys one hidden symmetry (mirror, rotation); infer it and fill the rest. |
+| Higher-Lower Budget | deduction, probability | The Genius: Number-guessing matches (generic) | Find a hidden number using guesses with costs and noisy feedback; minimise total cost. |

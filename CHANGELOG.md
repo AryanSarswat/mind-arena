@@ -16,3 +16,4 @@
 - 2026-12-19: added Forehead Card Odds (forehead-odds), inspired by The Genius (Indian Poker).
 - 2026-12-21: added Take or Wait (open-pass), inspired by The Genius (Open, Pass).
 - 2026-12-22: added Hat Reasoning (hat-reasoning), inspired by The Genius hat/colour inference matches.
+- 2026-12-24: added Hidden Card Ladder (number-sort-memory), inspired by The Devil's Plan card/number ordering rounds.

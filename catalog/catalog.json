@@ -491,10 +491,10 @@
     },
     {
       "id": "number-sort-memory",
-      "title": "(idea) Hidden Card Ladder",
-      "status": "idea",
+      "title": "Hidden Card Ladder",
+      "status": "playable",
       "skills": [
-        "memory",
+        "probability",
         "strategy"
       ],
       "sources": [
@@ -504,8 +504,8 @@
           "notes": "Place face-down numbers in ascending order using partial reveals."
         }
       ],
-      "mechanic": "Reveal face-down numbered cards one at a time and place each in an irreversible slot of a rising row; maximise filled slots.",
-      "practice": "Use interval reasoning and expected gaps to choose slots."
+      "mechanic": "Cards from a 1..M deck are dealt one at a time; place each in an empty slot of a strictly rising row (final) or discard it. Fill enough slots. Hard hides the seen-card list.",
+      "practice": "Give each slot a target band of the range, place only cards near the band centre, and keep room for the middle slots."
     },
     {
       "id": "magic-square-fill",
@@ -614,6 +614,42 @@
       ],
       "mechanic": "A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values.",
       "practice": "Constraint reasoning with arithmetic."
+    },
+    {
+      "id": "mirror-pattern-grid",
+      "title": "(idea) Mirror Pattern Grid",
+      "status": "idea",
+      "skills": [
+        "spatial",
+        "pattern-recognition"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "Pattern/symmetry rooms (generic)",
+          "notes": "Complete a grid so it is symmetric under a hidden transformation."
+        }
+      ],
+      "mechanic": "A partly filled grid obeys one hidden symmetry (mirror, rotation); infer it and fill the rest.",
+      "practice": "Test each symmetry against the filled cells before committing."
+    },
+    {
+      "id": "secret-number-bisect",
+      "title": "(idea) Higher-Lower Budget",
+      "status": "idea",
+      "skills": [
+        "deduction",
+        "probability"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Number-guessing matches (generic)",
+          "notes": "Find a hidden number with limited, costly guesses."
+        }
+      ],
+      "mechanic": "Find a hidden number using guesses with costs and noisy feedback; minimise total cost.",
+      "practice": "Bisect, then adjust for the guess cost."
     }
   ]
 }
