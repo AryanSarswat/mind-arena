@@ -17,3 +17,4 @@
 - 2026-12-21: added Take or Wait (open-pass), inspired by The Genius (Open, Pass).
 - 2026-12-22: added Hat Reasoning (hat-reasoning), inspired by The Genius hat/colour inference matches.
 - 2026-12-24: added Hidden Card Ladder (number-sort-memory), inspired by The Devil's Plan card/number ordering rounds.
+- 2026-12-25: added Symmetry Grid (symmetry-grid), inspired by The Devil's Plan pattern/symmetry rooms.

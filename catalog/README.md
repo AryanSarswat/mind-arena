@@ -7,14 +7,14 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 ## By skill
 
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Take or Wait](#open-pass), [Equal Lines](#magic-square-fill)
-- **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter), [Letter Swap Cipher](#pair-cipher)
-- **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track)
+- **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter), [Letter Swap Cipher](#pair-cipher), [Symmetry Grid](#symmetry-grid)
+- **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track), [Symmetry Grid](#symmetry-grid)
 - **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Hat Reasoning](#hat-reasoning), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track)
 - **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory)
 - **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Take or Wait](#open-pass), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory)
 
-## Playable games (24)
+## Playable games (25)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -232,6 +232,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Keep a running mapping (ball -> position) and update it per move instead of following cups with your eyes; chunk swaps and watch for swaps that don't touch your balls.
 - **Play:** `index.html#/cup-shuffle-track` · code: [`games/cup-shuffle-track.js`](../games/cup-shuffle-track.js)
 
+### Symmetry Grid
+<a id="symmetry-grid"></a>
+
+- **Skills:** Spatial reasoning, Pattern recognition
+- **Inspired by:** The Devil's Plan: Pattern/symmetry rooms (generic)
+- **Mechanic:** A coloured grid obeys one hidden mirror (left-right, top-bottom, diagonal, anti-diagonal) or rotation (half or quarter turn). Cells are blanked only where a visible partner remains, and the generator keeps grids where exactly one candidate symmetry fits the visible cells. Easy announces the symmetry; medium and hard make you identify it first, with more colours and larger grids on hard.
+- **How to get better:** Refute candidates by finding two visible cells a symmetry would pair that differ in colour; ignore cells on a mirror line; then fill each blank from its partner, following rotation chains.
+- **Play:** `index.html#/symmetry-grid` · code: [`games/symmetry-grid.js`](../games/symmetry-grid.js)
+
 ## Backlog (researched, not built yet)
 
 | Idea | Skills | Source | Mechanic |
@@ -245,5 +254,4 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Weighted Coalition Vote | strategy, deduction | The Genius: Alliance and voting matches (generic) | Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers. |
 | Repeated Trust Dilemma | strategy, probability | The Genius: Cooperate/betray style negotiation matches | Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff. |
 | Hidden Sum Rows | deduction, mental-math | The Genius: Number-clue deduction matches | A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values. |
-| Mirror Pattern Grid | spatial, pattern-recognition | The Devil's Plan: Pattern/symmetry rooms (generic) | A partly filled grid obeys one hidden symmetry (mirror, rotation); infer it and fill the rest. |
 | Higher-Lower Budget | deduction, probability | The Genius: Number-guessing matches (generic) | Find a hidden number using guesses with costs and noisy feedback; minimise total cost. |

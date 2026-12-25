@@ -26,4 +26,5 @@ window.MindArena.manifest = [
   'open-pass',
   'hat-reasoning',
   'number-sort-memory',
+  'symmetry-grid',
 ];

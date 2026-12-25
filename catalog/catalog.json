@@ -616,24 +616,6 @@
       "practice": "Constraint reasoning with arithmetic."
     },
     {
-      "id": "mirror-pattern-grid",
-      "title": "(idea) Mirror Pattern Grid",
-      "status": "idea",
-      "skills": [
-        "spatial",
-        "pattern-recognition"
-      ],
-      "sources": [
-        {
-          "show": "The Devil's Plan",
-          "game": "Pattern/symmetry rooms (generic)",
-          "notes": "Complete a grid so it is symmetric under a hidden transformation."
-        }
-      ],
-      "mechanic": "A partly filled grid obeys one hidden symmetry (mirror, rotation); infer it and fill the rest.",
-      "practice": "Test each symmetry against the filled cells before committing."
-    },
-    {
       "id": "secret-number-bisect",
       "title": "(idea) Higher-Lower Budget",
       "status": "idea",
@@ -650,6 +632,24 @@
       ],
       "mechanic": "Find a hidden number using guesses with costs and noisy feedback; minimise total cost.",
       "practice": "Bisect, then adjust for the guess cost."
+    },
+    {
+      "id": "symmetry-grid",
+      "title": "Symmetry Grid",
+      "status": "playable",
+      "skills": [
+        "spatial",
+        "pattern-recognition"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "Pattern/symmetry rooms (generic)",
+          "notes": "Complete a grid so it is symmetric under a hidden transformation; the generator varies grid size, colours and which mirror/rotation applies."
+        }
+      ],
+      "mechanic": "A coloured grid obeys one hidden mirror (left-right, top-bottom, diagonal, anti-diagonal) or rotation (half or quarter turn). Cells are blanked only where a visible partner remains, and the generator keeps grids where exactly one candidate symmetry fits the visible cells. Easy announces the symmetry; medium and hard make you identify it first, with more colours and larger grids on hard.",
+      "practice": "Refute candidates by finding two visible cells a symmetry would pair that differ in colour; ignore cells on a mirror line; then fill each blank from its partner, following rotation chains."
     }
   ]
 }
