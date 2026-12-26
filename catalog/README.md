@@ -6,15 +6,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 
 ## By skill
 
-- **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Take or Wait](#open-pass), [Equal Lines](#magic-square-fill)
+- **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Sum Grid Reveal](#sum-grid-reveal), [Take or Wait](#open-pass), [Equal Lines](#magic-square-fill)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter), [Letter Swap Cipher](#pair-cipher), [Symmetry Grid](#symmetry-grid)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track), [Symmetry Grid](#symmetry-grid)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Hat Reasoning](#hat-reasoning), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Hat Reasoning](#hat-reasoning), [Sum Grid Reveal](#sum-grid-reveal), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track)
 - **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory)
 - **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Take or Wait](#open-pass), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory)
 
-## Playable games (25)
+## Playable games (26)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -142,6 +142,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Treat each 'I don't know' as eliminating worlds: ask what you would see in the other players' answers if your hat were dark vs light, and find the round where those two stories differ.
 - **Play:** `index.html#/hat-reasoning` · code: [`games/hat-reasoning.js`](../games/hat-reasoning.js)
 
+### Sum Grid Reveal
+<a id="sum-grid-reveal"></a>
+
+- **Skills:** Deduction & inference, Mental math
+- **Inspired by:** The Genius: Hidden-number grid deduction (idea: sum clues, buy reveals)
+- **Mechanic:** A 3x3 to 5x5 grid of hidden digits 0-9 shows every row and column sum. The player pays one reveal per cell shown, then fills the rest and submits once. Par is (n-1)^2 reveals, achieved by leaving a spanning tree of row/column links hidden; the generator picks a random tree and the validator proves uniqueness with a separate backtracking solver. Easy/medium allow 2/1 spare reveals, hard none.
+- **How to get better:** Think of rows and columns as nodes and hidden cells as links: hidden cells that form no loop can be peeled off one by one. Look for extreme sums (0 or 9n) that force whole lines for free.
+- **Play:** `index.html#/sum-grid-reveal` · code: [`games/sum-grid-reveal.js`](../games/sum-grid-reveal.js)
+
 ### Take or Wait
 <a id="open-pass"></a>
 
@@ -253,5 +262,5 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Sealed Bid Pot | strategy, probability | The Devil's Plan: Auction-style rounds (generic) | Each round, bid chips on a prize of known value against AI bidders with hidden profiles; the highest unique bid wins. |
 | Weighted Coalition Vote | strategy, deduction | The Genius: Alliance and voting matches (generic) | Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers. |
 | Repeated Trust Dilemma | strategy, probability | The Genius: Cooperate/betray style negotiation matches | Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff. |
-| Hidden Sum Rows | deduction, mental-math | The Genius: Number-clue deduction matches | A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values. |
 | Higher-Lower Budget | deduction, probability | The Genius: Number-guessing matches (generic) | Find a hidden number using guesses with costs and noisy feedback; minimise total cost. |
+| Diagonal Sum Grid | deduction, mental-math | The Genius: Number-clue deduction matches | Hidden digit grid with row, column, diagonal and 2x2 block sums; find the cheapest reveal set using a linear-dependence argument. |

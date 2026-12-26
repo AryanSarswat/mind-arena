@@ -272,6 +272,24 @@
       "practice": "Treat each 'I don't know' as eliminating worlds: ask what you would see in the other players' answers if your hat were dark vs light, and find the round where those two stories differ."
     },
     {
+      "id": "sum-grid-reveal",
+      "title": "Sum Grid Reveal",
+      "status": "playable",
+      "skills": [
+        "deduction",
+        "mental-math"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Hidden-number grid deduction (idea: sum clues, buy reveals)",
+          "notes": "Infer hidden digits from row/column sum clues; reveals are costly. Mechanic paraphrased, original visuals."
+        }
+      ],
+      "mechanic": "A 3x3 to 5x5 grid of hidden digits 0-9 shows every row and column sum. The player pays one reveal per cell shown, then fills the rest and submits once. Par is (n-1)^2 reveals, achieved by leaving a spanning tree of row/column links hidden; the generator picks a random tree and the validator proves uniqueness with a separate backtracking solver. Easy/medium allow 2/1 spare reveals, hard none.",
+      "practice": "Think of rows and columns as nodes and hidden cells as links: hidden cells that form no loop can be peeled off one by one. Look for extreme sums (0 or 9n) that force whole lines for free."
+    },
+    {
       "id": "one-two-three",
       "title": "(idea) 1-2-3 Card Duel",
       "status": "idea",
@@ -598,24 +616,6 @@
       "practice": "Opponent modelling and repeated-game strategy."
     },
     {
-      "id": "sum-rows-hidden",
-      "title": "(idea) Hidden Sum Rows",
-      "status": "idea",
-      "skills": [
-        "deduction",
-        "mental-math"
-      ],
-      "sources": [
-        {
-          "show": "The Genius",
-          "game": "Number-clue deduction matches",
-          "notes": "Infer hidden digits from row/column sum clues."
-        }
-      ],
-      "mechanic": "A grid of hidden digits with row, column and diagonal sum clues; reveal as few cells as possible to determine all values.",
-      "practice": "Constraint reasoning with arithmetic."
-    },
-    {
       "id": "secret-number-bisect",
       "title": "(idea) Higher-Lower Budget",
       "status": "idea",
@@ -650,6 +650,24 @@
       ],
       "mechanic": "A coloured grid obeys one hidden mirror (left-right, top-bottom, diagonal, anti-diagonal) or rotation (half or quarter turn). Cells are blanked only where a visible partner remains, and the generator keeps grids where exactly one candidate symmetry fits the visible cells. Easy announces the symmetry; medium and hard make you identify it first, with more colours and larger grids on hard.",
       "practice": "Refute candidates by finding two visible cells a symmetry would pair that differ in colour; ignore cells on a mirror line; then fill each blank from its partner, following rotation chains."
+    },
+    {
+      "id": "diagonal-sum-grid",
+      "title": "(idea) Diagonal Sum Grid",
+      "status": "idea",
+      "skills": [
+        "deduction",
+        "mental-math"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Number-clue deduction matches",
+          "notes": "Extend Sum Grid Reveal with diagonal and region sums so cycles in the clue graph matter."
+        }
+      ],
+      "mechanic": "Hidden digit grid with row, column, diagonal and 2x2 block sums; find the cheapest reveal set using a linear-dependence argument.",
+      "practice": "Count independent equations versus unknowns."
     }
   ]
 }

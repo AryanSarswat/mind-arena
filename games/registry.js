@@ -27,4 +27,5 @@ window.MindArena.manifest = [
   'hat-reasoning',
   'number-sort-memory',
   'symmetry-grid',
+  'sum-grid-reveal',
 ];
