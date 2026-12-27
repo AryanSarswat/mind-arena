@@ -9,12 +9,12 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Sum Grid Reveal](#sum-grid-reveal), [Take or Wait](#open-pass), [Equal Lines](#magic-square-fill)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter), [Letter Swap Cipher](#pair-cipher), [Symmetry Grid](#symmetry-grid)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track), [Symmetry Grid](#symmetry-grid)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Hat Reasoning](#hat-reasoning), [Sum Grid Reveal](#sum-grid-reveal), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Hat Reasoning](#hat-reasoning), [Sum Grid Reveal](#sum-grid-reveal), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill), [Higher-Lower Budget](#secret-number-bisect)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track)
-- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory)
+- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory), [Higher-Lower Budget](#secret-number-bisect)
 - **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Take or Wait](#open-pass), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory)
 
-## Playable games (26)
+## Playable games (27)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -241,6 +241,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Keep a running mapping (ball -> position) and update it per move instead of following cups with your eyes; chunk swaps and watch for swaps that don't touch your balls.
 - **Play:** `index.html#/cup-shuffle-track` · code: [`games/cup-shuffle-track.js`](../games/cup-shuffle-track.js)
 
+### Higher-Lower Budget
+<a id="secret-number-bisect"></a>
+
+- **Skills:** Deduction & inference, Strategy & game theory
+- **Inspired by:** The Genius: Number-guessing matches (generic)
+- **Mechanic:** A hidden number in 1..n is found by guessing with higher/lower feedback; each wrong guess costs a price (its own value on easy/medium, a random visible price on hard). The budget is the exact minimax worst-case cost (interval DP) plus slack 3/1/0, so only near-optimal play is guaranteed to fit; the validator recomputes it with a separate memoised recursion and replays the optimal strategy.
+- **How to get better:** Do not simply halve the range: weigh each guess price(k) + max(cost of left side, cost of right side), and build the plan from small ranges upwards. Expensive numbers are best probed rarely.
+- **Play:** `index.html#/secret-number-bisect` · code: [`games/secret-number-bisect.js`](../games/secret-number-bisect.js)
+
 ### Symmetry Grid
 <a id="symmetry-grid"></a>
 
@@ -262,5 +271,4 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Sealed Bid Pot | strategy, probability | The Devil's Plan: Auction-style rounds (generic) | Each round, bid chips on a prize of known value against AI bidders with hidden profiles; the highest unique bid wins. |
 | Weighted Coalition Vote | strategy, deduction | The Genius: Alliance and voting matches (generic) | Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers. |
 | Repeated Trust Dilemma | strategy, probability | The Genius: Cooperate/betray style negotiation matches | Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff. |
-| Higher-Lower Budget | deduction, probability | The Genius: Number-guessing matches (generic) | Find a hidden number using guesses with costs and noisy feedback; minimise total cost. |
 | Diagonal Sum Grid | deduction, mental-math | The Genius: Number-clue deduction matches | Hidden digit grid with row, column, diagonal and 2x2 block sums; find the cheapest reveal set using a linear-dependence argument. |

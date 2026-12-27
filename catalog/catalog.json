@@ -617,21 +617,21 @@
     },
     {
       "id": "secret-number-bisect",
-      "title": "(idea) Higher-Lower Budget",
-      "status": "idea",
+      "title": "Higher-Lower Budget",
+      "status": "playable",
       "skills": [
         "deduction",
-        "probability"
+        "strategy"
       ],
       "sources": [
         {
           "show": "The Genius",
           "game": "Number-guessing matches (generic)",
-          "notes": "Find a hidden number with limited, costly guesses."
+          "notes": "Find a hidden number with limited, costly guesses; mechanic paraphrased as a minimax cost-guessing game."
         }
       ],
-      "mechanic": "Find a hidden number using guesses with costs and noisy feedback; minimise total cost.",
-      "practice": "Bisect, then adjust for the guess cost."
+      "mechanic": "A hidden number in 1..n is found by guessing with higher/lower feedback; each wrong guess costs a price (its own value on easy/medium, a random visible price on hard). The budget is the exact minimax worst-case cost (interval DP) plus slack 3/1/0, so only near-optimal play is guaranteed to fit; the validator recomputes it with a separate memoised recursion and replays the optimal strategy.",
+      "practice": "Do not simply halve the range: weigh each guess price(k) + max(cost of left side, cost of right side), and build the plan from small ranges upwards. Expensive numbers are best probed rarely."
     },
     {
       "id": "symmetry-grid",

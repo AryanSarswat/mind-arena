@@ -28,4 +28,5 @@ window.MindArena.manifest = [
   'number-sort-memory',
   'symmetry-grid',
   'sum-grid-reveal',
+  'secret-number-bisect',
 ];
