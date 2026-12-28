@@ -9,12 +9,12 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Sum Grid Reveal](#sum-grid-reveal), [Take or Wait](#open-pass), [Equal Lines](#magic-square-fill)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter), [Letter Swap Cipher](#pair-cipher), [Symmetry Grid](#symmetry-grid)
 - **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track), [Symmetry Grid](#symmetry-grid)
-- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Hat Reasoning](#hat-reasoning), [Sum Grid Reveal](#sum-grid-reveal), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill), [Higher-Lower Budget](#secret-number-bisect)
+- **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Hat Reasoning](#hat-reasoning), [Sum Grid Reveal](#sum-grid-reveal), [Counter Hand](#counter-hand), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill), [Higher-Lower Budget](#secret-number-bisect)
 - **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track)
-- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory), [Higher-Lower Budget](#secret-number-bisect)
+- **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Counter Hand](#counter-hand), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory), [Higher-Lower Budget](#secret-number-bisect)
 - **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Take or Wait](#open-pass), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory)
 
-## Playable games (27)
+## Playable games (28)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -151,6 +151,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Think of rows and columns as nodes and hidden cells as links: hidden cells that form no loop can be peeled off one by one. Look for extreme sums (0 or 9n) that force whole lines for free.
 - **Play:** `index.html#/sum-grid-reveal` · code: [`games/sum-grid-reveal.js`](../games/sum-grid-reveal.js)
 
+### Counter Hand
+<a id="counter-hand"></a>
+
+- **Skills:** Strategy & game theory, Deduction & inference
+- **Inspired by:** The Genius S1: 1,2,3 Game
+- **Mechanic:** Both sides hold cards 1..n; each round both play one and the higher card wins. The AI's order is fully shown (easy), or follows a stated reactive rule (smallest card above yours on medium, closest to the mirror of yours on hard). The generator brute-forces every order to set the target to the true maximum and rejects instances where simply ascending or descending already reaches it; the validator re-derives the optimum with a separate recursive search.
+- **How to get better:** Match cards to rounds: feed unwinnable rounds your weakest card and beat the rest with just-enough cards. Against a reactive AI, predict its reply to each of your plays and plan the chain backwards from the last round.
+- **Play:** `index.html#/counter-hand` · code: [`games/counter-hand.js`](../games/counter-hand.js)
+
 ### Take or Wait
 <a id="open-pass"></a>
 
@@ -263,7 +272,6 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 
 | Idea | Skills | Source | Mechanic |
 |---|---|---|---|
-| 1-2-3 Card Duel | strategy | The Genius S1: 1,2,3 Game | Simultaneous card play against an AI with hand-management constraints. |
 | Blind Five-in-a-Row | memory, spatial, strategy | The Devil's Plan S1: Blind five-in-a-row (hidden prison game) | Play coordinates on a hidden board against an AI; only move announcements are shown. |
 | Last Stone Loses | strategy | The Genius: Elimination-style stone/pile games (generic) | Misere Nim against an AI: the player taking the last object loses; generator varies heap sizes and allowed moves. |
 | Sequence Memory Relay | memory, pattern-recognition | The Devil's Plan: Memory-based rooms (generic) | A rule-generated sequence of symbols is shown briefly; replay it and then apply the rule to predict the next items. |
@@ -272,3 +280,5 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Weighted Coalition Vote | strategy, deduction | The Genius: Alliance and voting matches (generic) | Choose a minimal winning coalition among players with unequal vote weights, anticipating AI players' counter-offers. |
 | Repeated Trust Dilemma | strategy, probability | The Genius: Cooperate/betray style negotiation matches | Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff. |
 | Diagonal Sum Grid | deduction, mental-math | The Genius: Number-clue deduction matches | Hidden digit grid with row, column, diagonal and 2x2 block sums; find the cheapest reveal set using a linear-dependence argument. |
+| Sealed Split | strategy, probability | The Devil's Plan: Resource allocation rounds (generic) | Distribute N tokens over K prizes; the higher allocation takes each prize. The AI repeats a pattern across rounds that the player can learn. |
+| Hidden Path Grid | memory, spatial | The Devil's Plan: Memory/path rooms (generic) | A random self-avoiding path across a grid flashes once; the player re-enters it step by step, with longer paths and distractor flashes on harder levels. |

@@ -29,4 +29,5 @@ window.MindArena.manifest = [
   'symmetry-grid',
   'sum-grid-reveal',
   'secret-number-bisect',
+  'counter-hand',
 ];

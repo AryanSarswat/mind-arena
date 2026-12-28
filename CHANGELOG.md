@@ -20,3 +20,4 @@
 - 2026-12-25: added Symmetry Grid (symmetry-grid), inspired by The Devil's Plan pattern/symmetry rooms.
 - 2026-12-26: added Sum Grid Reveal (sum-grid-reveal), inspired by The Genius number-clue deduction matches.
 - 2026-12-27: added Higher-Lower Budget (secret-number-bisect), inspired by The Genius number-guessing matches.
+- 2026-12-28: added Counter Hand (counter-hand), inspired by The Genius 1,2,3 card duel.
