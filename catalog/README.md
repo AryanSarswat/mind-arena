@@ -8,13 +8,13 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 
 - **Mental math**: [Target Equation](#target-equation), [Closest Call](#closest-call), [Hex Lines](#hex-lines), [Sum Grid Reveal](#sum-grid-reveal), [Take or Wait](#open-pass), [Equal Lines](#magic-square-fill)
 - **Pattern recognition**: [Triad Hunt](#triad-hunt), [Repeat Spotter](#repeat-spotter), [Letter Swap Cipher](#pair-cipher), [Symmetry Grid](#symmetry-grid)
-- **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track), [Symmetry Grid](#symmetry-grid)
+- **Spatial reasoning**: [Hex Lines](#hex-lines), [Square Tiling](#square-tiling), [Toggle Grid](#toggle-grid), [Cup Swap Tracker](#cup-shuffle-track), [Symmetry Grid](#symmetry-grid), [Trail Recall](#path-memory-grid)
 - **Deduction & inference**: [Balance Order](#balance-order), [Code Breaker](#code-breaker), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Toggle Grid](#toggle-grid), [Odd Coin Out](#odd-coin), [Hat Reasoning](#hat-reasoning), [Sum Grid Reveal](#sum-grid-reveal), [Counter Hand](#counter-hand), [Suspect Statements](#liar-deduction), [River Crossing Planner](#river-crossing), [Door Switch Odds](#monty-doors), [Letter Swap Cipher](#pair-cipher), [Equal Lines](#magic-square-fill), [Higher-Lower Budget](#secret-number-bisect)
-- **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track)
+- **Working memory**: [Hex Lines](#hex-lines), [Repeat Spotter](#repeat-spotter), [Cup Swap Tracker](#cup-shuffle-track), [Trail Recall](#path-memory-grid)
 - **Strategy & game theory**: [Closest Call](#closest-call), [Balance Order](#balance-order), [Black & White](#black-white), [Take-Away Duel](#take-away-duel), [Odd Coin Out](#odd-coin), [Forehead Card Odds](#forehead-odds), [Counter Hand](#counter-hand), [Lowest Unique Bid](#lowest-unique), [River Crossing Planner](#river-crossing), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory), [Higher-Lower Budget](#secret-number-bisect)
 - **Probability**: [Black & White](#black-white), [Forehead Card Odds](#forehead-odds), [Take or Wait](#open-pass), [Lowest Unique Bid](#lowest-unique), [Door Switch Odds](#monty-doors), [Dice Duel](#dice-race), [Hidden Card Ladder](#number-sort-memory)
 
-## Playable games (28)
+## Playable games (29)
 
 ### Triad Hunt
 <a id="triad-hunt"></a>
@@ -268,6 +268,15 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 - **How to get better:** Refute candidates by finding two visible cells a symmetry would pair that differ in colour; ignore cells on a mirror line; then fill each blank from its partner, following rotation chains.
 - **Play:** `index.html#/symmetry-grid` · code: [`games/symmetry-grid.js`](../games/symmetry-grid.js)
 
+### Trail Recall
+<a id="path-memory-grid"></a>
+
+- **Skills:** Working memory, Spatial reasoning
+- **Inspired by:** The Devil's Plan: Memory/path rooms (generic)
+- **Mechanic:** A random self-avoiding trail of connected cells, starting on the left edge, is shown once and must be re-entered in order. Easy numbers the cells, medium shows the unnumbered trail briefly, hard reveals it one cell at a time with decoy flashes and a single life.
+- **How to get better:** Chunk the trail into straight runs and turns ("right 3, down 2") instead of remembering cells; ignore off-colour decoy flashes.
+- **Play:** `index.html#/path-memory-grid` · code: [`games/path-memory-grid.js`](../games/path-memory-grid.js)
+
 ## Backlog (researched, not built yet)
 
 | Idea | Skills | Source | Mechanic |
@@ -281,4 +290,4 @@ Catalog of reasoning-game formats from strategy game shows. status=playable mean
 | Repeated Trust Dilemma | strategy, probability | The Genius: Cooperate/betray style negotiation matches | Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff. |
 | Diagonal Sum Grid | deduction, mental-math | The Genius: Number-clue deduction matches | Hidden digit grid with row, column, diagonal and 2x2 block sums; find the cheapest reveal set using a linear-dependence argument. |
 | Sealed Split | strategy, probability | The Devil's Plan: Resource allocation rounds (generic) | Distribute N tokens over K prizes; the higher allocation takes each prize. The AI repeats a pattern across rounds that the player can learn. |
-| Hidden Path Grid | memory, spatial | The Devil's Plan: Memory/path rooms (generic) | A random self-avoiding path across a grid flashes once; the player re-enters it step by step, with longer paths and distractor flashes on harder levels. |
+| Mirror Move Grid | spatial, pattern-recognition | The Devil's Plan: Spatial/pattern rooms (generic) | A trail is shown, and the player must re-enter it mirrored or rotated by a stated transform. |

@@ -690,8 +690,8 @@
     },
     {
       "id": "path-memory-grid",
-      "title": "(idea) Hidden Path Grid",
-      "status": "idea",
+      "title": "Trail Recall",
+      "status": "playable",
       "skills": [
         "memory",
         "spatial"
@@ -703,8 +703,26 @@
           "notes": "A safe path across a grid is shown briefly, then must be walked from memory."
         }
       ],
-      "mechanic": "A random self-avoiding path across a grid flashes once; the player re-enters it step by step, with longer paths and distractor flashes on harder levels.",
-      "practice": "Chunk the path into straight runs and turns instead of remembering cells."
+      "mechanic": "A random self-avoiding trail of connected cells, starting on the left edge, is shown once and must be re-entered in order. Easy numbers the cells, medium shows the unnumbered trail briefly, hard reveals it one cell at a time with decoy flashes and a single life.",
+      "practice": "Chunk the trail into straight runs and turns (\"right 3, down 2\") instead of remembering cells; ignore off-colour decoy flashes."
+    },
+    {
+      "id": "mirror-move-grid",
+      "title": "(idea) Mirror Move Grid",
+      "status": "idea",
+      "skills": [
+        "spatial",
+        "pattern-recognition"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "Spatial/pattern rooms (generic)",
+          "notes": "Original idea: reproduce a shown path reflected or rotated, extending Trail Recall."
+        }
+      ],
+      "mechanic": "A trail is shown, and the player must re-enter it mirrored or rotated by a stated transform.",
+      "practice": "Transform the run-and-turn description (swap left/right, rotate directions) instead of the cells."
     }
   ]
 }

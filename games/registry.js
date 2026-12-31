@@ -30,4 +30,5 @@ window.MindArena.manifest = [
   'sum-grid-reveal',
   'secret-number-bisect',
   'counter-hand',
+  'path-memory-grid',
 ];
