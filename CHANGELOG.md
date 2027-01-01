@@ -22,3 +22,4 @@
 - 2026-12-27: added Higher-Lower Budget (secret-number-bisect), inspired by The Genius number-guessing matches.
 - 2026-12-28: added Counter Hand (counter-hand), inspired by The Genius 1,2,3 card duel.
 - 2026-12-31: added Trail Recall (path-memory-grid), inspired by The Devil's Plan memory/path rooms.
+- 2027-01-01: added Trust Rounds (prisoner-rounds), inspired by The Genius cooperate-or-betray negotiation matches.

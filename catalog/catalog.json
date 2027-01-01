@@ -600,8 +600,8 @@
     },
     {
       "id": "prisoner-rounds",
-      "title": "(idea) Repeated Trust Dilemma",
-      "status": "idea",
+      "title": "Trust Rounds",
+      "status": "playable",
       "skills": [
         "strategy",
         "probability"
@@ -610,11 +610,11 @@
         {
           "show": "The Genius",
           "game": "Cooperate/betray style negotiation matches",
-          "notes": "Repeated trade-off between sharing and betraying."
+          "notes": "Repeated trade-off between sharing and betraying; original payoffs and AI rules."
         }
       ],
-      "mechanic": "Repeated cooperate/defect rounds against AI opponents with hidden strategies (tit-for-tat, grudger, random); maximise total payoff.",
-      "practice": "Opponent modelling and repeated-game strategy."
+      "mechanic": "Fixed number of share/betray rounds against an AI following one hidden rule (mirror, grudge, win-stay, swing...). Easy names the rule, medium and hard list 3 or 5 candidates. Reach a target close to the best achievable total.",
+      "practice": "Opponent modelling: probe early, exploit forgiving rules, and betray on the last round where no punishment follows."
     },
     {
       "id": "secret-number-bisect",
@@ -723,6 +723,42 @@
       ],
       "mechanic": "A trail is shown, and the player must re-enter it mirrored or rotated by a stated transform.",
       "practice": "Transform the run-and-turn description (swap left/right, rotate directions) instead of the cells."
+    },
+    {
+      "id": "sealed-split",
+      "title": "(idea) Sealed Split",
+      "status": "idea",
+      "skills": [
+        "strategy",
+        "probability"
+      ],
+      "sources": [
+        {
+          "show": "The Genius",
+          "game": "Resource-splitting negotiation matches (generic)",
+          "notes": "Divide a pot with hidden AI demands; greedy offers fail."
+        }
+      ],
+      "mechanic": "Propose a split of a pot; AIs with hidden minimum-acceptance thresholds vote to accept or reject over several rounds.",
+      "practice": "Estimate thresholds from past accept/reject feedback."
+    },
+    {
+      "id": "rolling-ledger",
+      "title": "(idea) Rolling Ledger",
+      "status": "idea",
+      "skills": [
+        "mental-math",
+        "memory"
+      ],
+      "sources": [
+        {
+          "show": "The Devil's Plan",
+          "game": "Number memory rooms (generic)",
+          "notes": "Keep a running tally while distractions stream past."
+        }
+      ],
+      "mechanic": "A stream of +/- amounts flashes by; report the running total at random checkpoints.",
+      "practice": "Chunk amounts and update one number instead of re-adding."
     }
   ]
 }

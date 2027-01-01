@@ -31,4 +31,5 @@ window.MindArena.manifest = [
   'secret-number-bisect',
   'counter-hand',
   'path-memory-grid',
+  'prisoner-rounds',
 ];
